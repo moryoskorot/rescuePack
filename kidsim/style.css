@@ -39,6 +39,87 @@ body {
   min-width: 0;
 }
 
+.view-controls {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.view-controls button {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4.5vw, 54px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid #a6c2bf;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #779e9b;
+  color: #203d52;
+  background: #fffefa;
+}
+
+.view-controls button[aria-pressed="true"] {
+  border-color: #5a9eb7;
+  box-shadow: 0 3px 0 #397c9c;
+  background: #d6f4ff;
+}
+
+.zoom-icon {
+  position: relative;
+  width: 18px;
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(currentColor 0 0) center / 8px 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 8px no-repeat;
+  transform: translate(-2px, -2px);
+}
+
+.zoom-icon::after {
+  position: absolute;
+  right: -6px;
+  bottom: -3px;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+  transform: rotate(45deg);
+}
+
+#zoom-button[aria-pressed="true"] .zoom-icon { background-size: 8px 2px, 0 0; }
+
+.fullscreen-icon {
+  width: 22px;
+  aspect-ratio: 1;
+  border: 3px solid currentColor;
+  border-radius: 3px;
+  clip-path: polygon(0 0, 33% 0, 33% 33%, 67% 33%, 67% 0, 100% 0, 100% 33%, 67% 33%,
+    67% 67%, 100% 67%, 100% 100%, 67% 100%, 67% 67%, 33% 67%, 33% 100%, 0 100%,
+    0 67%, 33% 67%, 33% 33%, 0 33%);
+}
+
+#fullscreen-button[aria-pressed="true"] .fullscreen-icon { transform: scale(0.8); }
+
+.view-status {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  max-width: min(240px, 90vw);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: #fffefa;
+  background: #29475c;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.view-status:empty { padding: 0; }
+
 .lesson,
 .bindings {
   border: 2px solid #cadddb;
@@ -215,6 +296,10 @@ kbd {
 }
 
 .destination[data-phase="fire"]::after { border-top-color: #ac3a25; }
+.destination[data-edge="top"]::after { top: auto; bottom: 100%; transform: translateX(-50%) rotate(180deg); }
+.destination[data-edge="left"]::after { top: 50%; left: auto; right: 100%; transform: translateY(-50%) rotate(90deg); }
+.destination[data-edge="right"]::after { top: 50%; left: 100%; transform: translateY(-50%) rotate(-90deg); }
+#station-label[data-edge] { visibility: hidden; }
 
 .touch-rail { display: none; }
 .game[data-touch="true"] .bindings { display: none; }

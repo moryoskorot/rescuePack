@@ -20,8 +20,41 @@ const stationLabel = document.querySelector('#station-label');
 const marker = document.querySelector('#destination');
 const markerIcon = document.querySelector('#destination-icon');
 const markerLabel = document.querySelector('#destination-label');
+const zoomButton = document.querySelector('#zoom-button');
+const fullscreenButton = document.querySelector('#fullscreen-button');
+const viewStatus = document.querySelector('.view-status');
 
 game.addEventListener('contextmenu', event => event.preventDefault());
+
+let zoomed = false;
+zoomButton.addEventListener('click', event => {
+  zoomed = !zoomed;
+  zoomButton.setAttribute('aria-pressed', String(zoomed));
+  zoomButton.title = zoomed ? 'Zoom out' : 'Zoom in';
+  if (event.detail) zoomButton.blur();
+});
+
+function updateFullscreenButton() {
+  const fullscreen = Boolean(document.fullscreenElement);
+  fullscreenButton.setAttribute('aria-pressed', String(fullscreen));
+  fullscreenButton.title = fullscreen ? 'Exit fullscreen' : 'Enter fullscreen';
+  viewStatus.textContent = '';
+}
+
+let fullscreenNotice;
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+fullscreenButton.addEventListener('click', async event => {
+  if (event.detail) fullscreenButton.blur();
+  clearTimeout(fullscreenNotice);
+  viewStatus.textContent = '';
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+  } catch {
+    viewStatus.textContent = 'Fullscreen is unavailable in this browser view.';
+    fullscreenNotice = setTimeout(() => { viewStatus.textContent = ''; }, 5000);
+  }
+});
 
 const coarsePointer = matchMedia('(any-pointer: coarse)');
 const portrait = matchMedia('(orientation: portrait)');
@@ -121,7 +154,7 @@ async function run() {
       const { state } = tutorial;
       const close = canSpray(state);
       updateHud(state, input, close);
-      town.render(state, time / 1000, close);
+      town.render(state, time / 1000, close, zoomed);
       if (!stationLabel.hidden) town.project(stationLabel, STATION.x, 6.9, STATION.z);
       if (!marker.hidden) {
         switch (state.phase) {

@@ -54,7 +54,10 @@ export function connectControls(dpad, sprayButton, onDevice) {
   window.addEventListener('keydown', event => {
     const action = KEYBOARD[event.code];
     if (!action || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.target instanceof HTMLElement && event.target.closest('[data-retry]')) return;
+    if (event.target instanceof HTMLElement) {
+      if (event.target.closest('[data-retry]')) return;
+      if (event.code === 'Space' && event.target.closest('.view-controls button')) return;
+    }
     event.preventDefault();
     if (!event.repeat) held.set(event.code, action);
     report('keyboard');

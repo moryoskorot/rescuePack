@@ -5,6 +5,9 @@ import { firetruckNozzleWorld } from '../src/firetruck-nozzle.js';
 import { ARRIVAL_RADIUS, DIRECTIONS, FIRE_STRENGTH, HYDRANTS, KIT, LESSON_ARROW_X, ROAD_WIDTH, ROAD_X, ROAD_Z, SPRAY_RADIUS, START, STATION } from './simulation.js';
 
 const GROUND = 0.11;
+const BOARD_WIDTH = 109;
+const BOARD_DEPTH = 56;
+const CLOSE_ZOOM = 1.65;
 const assets = import.meta.env.BASE_URL + 'assets/';
 const colors = {
   board: 0x8ba878,
@@ -43,7 +46,7 @@ function cylinder(parent, material, x, y, z, top, bottom, height) {
 }
 
 function addGround(scene) {
-  box(scene, materials.board, 0, -0.76, 0, 109, 1.58, 56, 0.75);
+  box(scene, materials.board, 0, -0.76, 0, BOARD_WIDTH, 1.58, BOARD_DEPTH, 0.75);
   box(scene, materials.curb, 0, -0.31, 0, 105, 0.72, 52.5, 0.32);
   box(scene, materials.road, 0, GROUND - 0.16, 0, 103, 0.32, 51, 0.15);
   for (const [row, z] of [-11, 11].entries()) {
@@ -213,7 +216,9 @@ export async function createTown(host, houses, fireImage) {
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera();
   const angle = THREE.MathUtils.degToRad(65);
-  camera.position.set(0, Math.sin(angle) * 112, Math.cos(angle) * 112);
+  const groundProjection = Math.sin(angle);
+  const cameraDistanceZ = Math.cos(angle) * 112;
+  camera.position.set(0, groundProjection * 112, cameraDistanceZ);
   camera.lookAt(0, 0, 0);
   addLighting(scene, renderer);
   addGround(scene);
@@ -307,21 +312,41 @@ export async function createTown(host, houses, fireImage) {
   resizeObserver.observe(host);
   resize();
 
+  function updateCamera(player, zoomed) {
+    const zoom = zoomed ? CLOSE_ZOOM : 1;
+    if (camera.zoom !== zoom) {
+      camera.zoom = zoom;
+      camera.updateProjectionMatrix();
+    }
+    const margin = 3;
+    const panX = zoomed ? Math.max(0, BOARD_WIDTH / 2 + margin - camera.right / zoom) : 0;
+    const panZ = zoomed ? Math.max(0, BOARD_DEPTH / 2 + margin - camera.top / (zoom * groundProjection)) : 0;
+    camera.position.x = THREE.MathUtils.clamp(player.x, -panX, panX);
+    camera.position.z = cameraDistanceZ + THREE.MathUtils.clamp(player.z, -panZ, panZ);
+  }
+
   function project(element, x, y, z) {
     projectPoint.set(x, y, z).project(camera);
-    const halfLabel = element.offsetWidth / 2 + 2;
+    const edge = Math.max(Math.abs(projectPoint.x), Math.abs(projectPoint.y)) <= 1 ? ''
+      : Math.abs(projectPoint.x) >= Math.abs(projectPoint.y) ? (projectPoint.x < 0 ? 'left' : 'right')
+      : (projectPoint.y > 0 ? 'top' : 'bottom');
+    if (edge) element.dataset.edge = edge;
+    else if (element.dataset.edge) delete element.dataset.edge;
+    const inset = edge ? 8 : 2;
+    const halfLabel = element.offsetWidth / 2 + inset;
     const screenX = THREE.MathUtils.clamp((projectPoint.x + 1) * width / 2, halfLabel, width - halfLabel);
-    const screenY = THREE.MathUtils.clamp((1 - projectPoint.y) * height / 2, element.offsetHeight + 2, height - 4);
+    const screenY = THREE.MathUtils.clamp((1 - projectPoint.y) * height / 2, element.offsetHeight + inset, height - inset);
     element.style.transform = `translate(${screenX}px,${screenY}px) translate(-50%, -100%)`;
   }
 
-  function render(state, time, close) {
+  function render(state, time, close, zoomed) {
     if (!width || !height) return;
     const { player, phase, fireHouse, fireStrength, spraying } = state;
     const fire = phase === 'fire';
     const pickup = phase === 'pickup';
     const returning = phase === 'return';
     const motionTime = reducedMotion.matches ? 0 : time;
+    updateCamera(player, zoomed);
     truck.position.set(player.x, 0, player.z);
     truck.rotation.y = DIRECTIONS[player.direction].heading;
     kit.visible = pickup;
