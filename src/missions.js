@@ -138,10 +138,10 @@ export const GANTON_DELIVERY_MISSION = {
   objective: 'Deliver the baseball bat to the Ganton corner',
   mechanics: { interaction: 'stop_to_deliver', hold_seconds: 2, target_marker: 'delivery' },
   dialogue: {
-    start: [{ speaker: 'Pigeon', text: 'This parcel is a baseball bat for a house on the Ganton corner. The address is on your map.', reply: 'I’ll take it straight to the corner.', sprite: 'visuals/processed/PIGEON_2_deliver.png' }],
+    start: [{ speaker: 'Pigeon', text: 'Someone in Ganton is waiting on a baseball bat for practice. Could you deliver it for me?', reply: 'I’ll get it to them.', sprite: 'visuals/processed/PIGEON_2_deliver.png' }],
     success: [
-      { speaker: 'Pigeon', text: 'The parcel’s signed for. They’ll have the bat for practice.', sprite: 'visuals/processed/PIGEON_1_idle.png' },
-      { speaker: 'Player', text: 'Glad it got there in time.' },
+      { speaker: 'Pigeon', text: 'The parcel’s signed for. Thanks, Bunny. They’ll have the bat in time for practice.', sprite: 'visuals/processed/PIGEON_1_idle.png' },
+      { speaker: 'Player', text: 'Happy to help.' },
     ],
     failure: [
       { speaker: 'Pigeon', text: 'I’ll hold the parcel. Call on the blue phone when you’re ready to deliver it.', sprite: 'visuals/processed/PIGEON_1_idle.png' },
@@ -170,17 +170,43 @@ const fireSitesByDistrict = BUILDING_SITES
   }, {});
 
 const siteChoice = site => ({ x: site.x, z: site.z, worldBuildingId: site.worldBuildingId, label: readableBuildingName(site) });
-const chiefDialogue = (text, success = 'The fire is out. I’ll leave the site closed for inspection.') => ({
-  start: [{ speaker: 'Chief Panda', text, reply: 'I’ll check the map and head out.', sprite: 'visuals/processed/PANDA_2_point.png' }],
-  success: [
-    { speaker: 'Chief Panda', text: success, sprite: 'visuals/processed/PANDA_1_idle.png' },
-    { speaker: 'Player', text: 'I’ll leave the road clear.' },
-  ],
-  failure: [
-    { speaker: 'Chief Panda', text: 'The call is on the red phone. Pick it up when you’re ready to return.', sprite: 'visuals/processed/PANDA_1_idle.png' },
-    { speaker: 'Player', text: 'I’ll call again when I’m ready.' },
-  ],
-});
+const chiefReplies = {
+  1: {
+    reply: 'I’m on my way, Chief.',
+    thanks: 'The fire is out. Thanks for getting there quickly.',
+    response: 'No problem, Chief.',
+  },
+  2: {
+    reply: 'I’ll take care of both.',
+    thanks: 'Both fires are out. Thanks for handling them, Bunny.',
+    response: 'Happy to help.',
+  },
+  3: {
+    reply: 'I’ve got it, Chief.',
+    thanks: 'All three fires are out. Thanks for taking care of them.',
+    response: 'Glad everyone’s safe.',
+  },
+  10: {
+    reply: 'I’ll take the call, Chief.',
+    thanks: 'All ten fires are out. Thanks for seeing it through, Bunny.',
+    response: 'All in a day’s work, Chief.',
+  },
+};
+
+function chiefDialogue(text, fireCount) {
+  const { reply, thanks, response } = chiefReplies[fireCount];
+  return {
+    start: [{ speaker: 'Chief Panda', text, reply, sprite: 'visuals/processed/PANDA_2_point.png' }],
+    success: [
+      { speaker: 'Chief Panda', text: thanks, sprite: 'visuals/processed/PANDA_1_idle.png' },
+      { speaker: 'Player', text: response },
+    ],
+    failure: [
+      { speaker: 'Chief Panda', text: 'The call is on the red phone. Pick it up when you’re ready to return.', sprite: 'visuals/processed/PANDA_1_idle.png' },
+      { speaker: 'Player', text: 'I’ll call again when I’m ready.' },
+    ],
+  };
+}
 
 const namedFireSites = new Map(PLAYABLE_MISSIONS.filter(mission => mission.type === 'fire')
   .map(mission => [mission.character_id, mission]));
@@ -200,7 +226,7 @@ export const NAMED_FIRE_FOLLOWUPS = namedFireFollowups.map(call => {
       start: [{ ...opening, text: call.opening, reply: call.reply }],
       success: [
         { speaker: opening.speaker, text: call.success, sprite: portrait('success') },
-        { speaker: 'Player', text: 'Both sites are clear. I’m heading back.' },
+        { speaker: 'Player', text: call.response },
       ],
       failure: [
         { speaker: opening.speaker, text: 'The call is still on the red phone. Pick it up when you’re ready to return.', sprite: portrait('failure') },
@@ -218,7 +244,7 @@ function fireMissionBlueprint(id, district, fireCount, candidates, title, openin
     objective: fireCount === 1 ? `Put out the fire in ${district}`
       : `Put out all ${fireCount} fires ${district === 'Citywide' ? 'across the city' : `in ${district}`}`,
     mechanics: { interaction: 'drive_to_site_then_extinguish_all', target_marker: 'fire' },
-    dialogue: chiefDialogue(opening),
+    dialogue: chiefDialogue(opening, fireCount),
   };
 }
 
@@ -228,7 +254,7 @@ const singleFireCalls = Object.entries(fireSitesByDistrict).flatMap(([district, 
   Array.from({ length: newDistrictNames.has(district) ? 4 : 3 }, (_, index) => fireMissionBlueprint(
     `chief-fire-${district.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${index + 1}`,
     district, 1, sites, `Fire in ${district}`,
-    `One fire has been reported in ${district}. The map has the location.`,
+    `One fire has been reported in ${district}. Can you take the call?`,
   )),
 );
 
@@ -241,7 +267,7 @@ const multiFireCalls = Object.entries(fireSitesByDistrict).flatMap(([district, s
   Array.from({ length: newDistrictNames.has(district) ? 4 : 1 }, (_, index) => fireMissionBlueprint(
     `chief-multiple-fires-${district.toLowerCase().replace(/[^a-z0-9]+/g, '-')}${newDistrictNames.has(district) ? `-${index + 1}` : ''}`,
     district, index % 2 === 0 ? 2 : 3, sites, `${index % 2 === 0 ? 'Two' : 'Three'} fires in ${district}`,
-    `We have ${index % 2 === 0 ? 2 : 3} active fires in ${district}. Check the map for the sites.`,
+    `We have ${index % 2 === 0 ? 2 : 3} active fires in ${district}. Can you take the call?`,
   )),
 );
 
@@ -255,7 +281,7 @@ export const RETIRED_DOUBLE_FIRE_MISSIONS = multiFireCalls.filter(retireDouble);
 export const CITYWIDE_FIRE_MISSION = fireMissionBlueprint(
   'chief-fire-fire-fire-fire-aahhh', 'Citywide', 10,
   BUILDING_SITES.filter(site => site.worldBuildingId), 'Citywide Response',
-  'We have ten active fires across the city. The map shows every site. Start with the closest one.',
+  'We have ten active fires across the city. I need your help getting them all out.',
 );
 
 export function materializeFireMission(mission, random = Math.random) {
@@ -270,8 +296,8 @@ export function materializeFireMission(mission, random = Math.random) {
   const isCitywide = mission.district === 'Citywide';
   const isMultiple = fireSites.length > 1;
   const text = isCitywide ? mission.dialogue.start[0].text
-    : isMultiple ? `We have ${fireSites.length} active fires in ${mission.district}. The map shows the sites. Choose your route from there.`
-      : `We have a fire at ${buildingNames} in ${mission.district}. The site is marked on the map.`;
+    : isMultiple ? `We have ${fireSites.length} active fires in ${mission.district}. Can you take the call?`
+      : `We’ve had a report of a fire in ${mission.district}. Can you take the call?`;
   return {
     ...mission,
     label: isCitywide ? 'All around the city' : buildingNames,
@@ -280,7 +306,7 @@ export function materializeFireMission(mission, random = Math.random) {
     fireSites,
     objective: isMultiple ? `Put out all ${fireSites.length} fires${isCitywide ? ' around the city' : ` in ${mission.district}`}`
       : `Put out the fire at ${buildingNames}`,
-    dialogue: chiefDialogue(text, isMultiple ? 'Every site is clear. I’ll pass that on to the crews.' : undefined),
+    dialogue: chiefDialogue(text, fireSites.length),
   };
 }
 

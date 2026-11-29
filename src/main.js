@@ -29,7 +29,7 @@ import { interpolateVehiclePose } from './render-pose.js';
 import { createGroundMarkers } from './ground-markers.js';
 import { PLAYABLE_MISSIONS, GANTON_DELIVERY_MISSION, FIRE_MISSIONS, RETIRED_FIRE_MISSIONS, RETIRED_DOUBLE_FIRE_MISSIONS, NAMED_FIRE_FOLLOWUPS, MULTI_FIRE_MISSIONS, CITYWIDE_FIRE_MISSION, materializeFireMission, createMissionProgress } from './missions.js';
 import { createMissionDeck } from './mission-deck.js';
-import { FIRE_XP, firefighterRank } from './firefighter-ranks.js';
+import { firefighterRank } from './firefighter-ranks.js';
 import { dialogueBeats } from './mission-dialogue.js';
 import { createMissionMarkers } from './mission-markers.js';
 import { createRoadNavigation, navigationObjectives } from './road-navigation.js';
@@ -781,19 +781,19 @@ function updateMissionHud() {
   const xp = fireDeck.fireXp;
   const rank = firefighterRank(xp);
   const rankLabel = `Rank ${rank.number} · ${rank.name}`;
-  const firesToPromote = rank.nextXp === null ? 0 : (rank.nextXp - xp) / FIRE_XP;
-  const rankHint = firesToPromote === 0 ? 'Top rank!'
-    : `${firesToPromote} ${firesToPromote === 1 ? 'fire' : 'fires'} to next badge`;
+  const rankXp = xp - rank.startXp;
+  const targetXp = rank.nextXp === null ? null : rank.nextXp - rank.startXp;
+  const rankHint = targetXp === null ? 'Top rank!' : `${rankXp}/${targetXp} XP`;
   const missionLabel = `★ ${helpDeck.completedCount}/${helpDeck.total} MISSIONS`;
   if (rankName.textContent !== rankLabel) {
     rankInsignia.src = `${import.meta.env.BASE_URL}assets/ranks/${rank.insignia}`;
     rankName.textContent = rankLabel;
   }
   if (fireRankHint.textContent !== rankHint) fireRankHint.textContent = rankHint;
-  fireRankProgress.hidden = rank.nextXp === null;
-  if (rank.nextXp !== null) {
-    fireRankProgress.max = rank.nextXp - rank.startXp;
-    fireRankProgress.value = xp - rank.startXp;
+  fireRankProgress.hidden = targetXp === null;
+  if (targetXp !== null) {
+    fireRankProgress.max = targetXp;
+    fireRankProgress.value = rankXp;
   }
   if (starCounter.textContent !== missionLabel) starCounter.textContent = missionLabel;
   for (const [button, deck, label] of [[bluePhoneButton, helpDeck, 'collect, fix and delivery'], [redPhoneButton, fireDeck, 'fire']]) {

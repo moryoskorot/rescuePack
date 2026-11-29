@@ -102,7 +102,7 @@ test('fire calls select fresh unique buildings from their district rosters', () 
   const citywide = materializeFireMission(CITYWIDE_FIRE_MISSION, random);
   assert.equal(citywide.title, 'Citywide Response');
   assert.equal(citywide.id, 'chief-fire-fire-fire-fire-aahhh');
-  assert.equal(citywide.dialogue.start[0].text, 'We have ten active fires across the city. The map shows every site. Start with the closest one.');
+  assert.equal(citywide.dialogue.start[0].text, 'We have ten active fires across the city. I need your help getting them all out.');
   assert.equal(citywide.fireSites.length, 10);
   assert.equal(new Set(citywide.fireSites.map(site => site.worldBuildingId)).size, 10);
   assert.equal(validateMissionPoints(citywide), true);

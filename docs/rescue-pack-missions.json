@@ -334,20 +334,20 @@
         "start": [
           {
             "speaker": "Hawk",
-            "text": "There’s a fire in the clinic kitchen. I’ve moved the patients to the front entrance. The service lane is clear.",
+            "text": "There’s a fire in the clinic kitchen. The patients and staff are safe.",
             "sprite": "visuals/processed/HAWK_ALT_2_run.png",
-            "reply": "I’ll take the service lane."
+            "reply": "I’m on my way, Hawk."
           }
         ],
         "success": [
           {
             "speaker": "Hawk",
-            "text": "Kitchen’s clear. I’ll keep the patients out until the air is clean.",
+            "text": "Thanks for coming so quickly. Everyone at the clinic is safe.",
             "sprite": "visuals/processed/HAWK_ALT_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the lane open for you.",
+            "text": "You’re welcome. I’m glad everyone’s okay.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -463,20 +463,20 @@
         "start": [
           {
             "speaker": "Hawk",
-            "text": "Six sealed supply packs came loose near the clinic. Pick them up and bring them back to Orchard Grove Clinic.",
+            "text": "We’re missing six sealed supply packs. Can you collect them for me? I need them to restock the treatment room.",
             "sprite": "visuals/processed/HAWK_ALT_1_idle.png",
-            "reply": "I’ll collect all six and bring them back."
+            "reply": "I’ll bring them back, Hawk."
           }
         ],
         "success": [
           {
             "speaker": "Hawk",
-            "text": "All six are accounted for. We can restock the treatment room.",
+            "text": "All six are here. Thanks. That’s one less thing for the clinic to worry about.",
             "sprite": "visuals/processed/HAWK_ALT_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the entrance clear.",
+            "text": "Happy to help.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "hawk": "visuals/processed/HAWK_ALT_1_idle.png"
@@ -538,20 +538,20 @@
         "start": [
           {
             "speaker": "Beaver",
-            "text": "A light failed over my workbench and the packing boxes caught. I’ve cleared the lane beside the workshop.",
+            "text": "A light failed over my workbench and the packing boxes caught fire. Everyone’s out, but it’s still burning.",
             "sprite": "visuals/processed/BEAVER_5_distressed.png",
-            "reply": "I’ll come down the workshop lane."
+            "reply": "I’ll take care of it."
           }
         ],
         "success": [
           {
             "speaker": "Beaver",
-            "text": "That stopped it at the workbench. I can check the rest of the shop now.",
+            "text": "You got it before it spread to the rest of the workshop. Thanks, Bunny.",
             "sprite": "visuals/processed/BEAVER_3_build.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave you room to work.",
+            "text": "Anytime, Beaver.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -599,20 +599,20 @@
         "start": [
           {
             "speaker": "Beaver",
-            "text": "The canal gate is stuck halfway open. I’ve closed the crossing. Bring the truck to the bridge so we can get it moving.",
+            "text": "The canal gate’s stuck halfway open. Can you help me get it moving again?",
             "sprite": "visuals/processed/BEAVER_4_annoyed.png",
-            "reply": "I’ll stop at the bridge marker."
+            "reply": "Let’s get it working."
           }
         ],
         "success": [
           {
             "speaker": "Beaver",
-            "text": "It moves cleanly through its full swing. I can reopen the crossing.",
+            "text": "It moves cleanly through its full swing. Thanks for the hand.",
             "sprite": "visuals/processed/BEAVER_3_build.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll move the truck out of the way.",
+            "text": "No problem.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "beaver": "visuals/processed/BEAVER_1_idle.png"
@@ -660,20 +660,20 @@
         "start": [
           {
             "speaker": "Beaver",
-            "text": "A crate split beside the workshop and seven gears rolled out. Bring them to the workshop marker so I can finish the drive assembly.",
+            "text": "A crate split and seven gears rolled out. Could you find them? I need the full set to finish the assembly.",
             "sprite": "visuals/processed/BEAVER_4_annoyed.png",
-            "reply": "I’ll check the ground around the workshop."
+            "reply": "I’ll round up all seven."
           }
         ],
         "success": [
           {
             "speaker": "Beaver",
-            "text": "That’s all seven. I can finish the assembly now.",
+            "text": "That’s the whole set. I can finish the assembly now. Thanks, Bunny.",
             "sprite": "visuals/processed/BEAVER_3_build.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll clear the workshop entrance.",
+            "text": "Glad you can get back to it.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "beaver": "visuals/processed/BEAVER_1_idle.png"
@@ -735,20 +735,20 @@
         "start": [
           {
             "speaker": "Pig",
-            "text": "The storage shed is on fire. The animals are in the far paddock and I’ve unlatched the farm gate.",
+            "text": "The storage shed is on fire. I’ve moved all the animals, and they’re safe.",
             "sprite": "visuals/processed/PIG_5_distressed.png",
-            "reply": "I’ll come through the farm gate."
+            "reply": "I’ll take care of the fire."
           }
         ],
         "success": [
           {
             "speaker": "Pig",
-            "text": "The fire stayed in the shed. I can bring the animals back once the yard is clear.",
+            "text": "The animals are all right, and you saved the shed. Thank you.",
             "sprite": "visuals/processed/PIG_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Good. I’ll keep the gate clear.",
+            "text": "That’s what I’m here for.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -862,20 +862,20 @@
         "start": [
           {
             "speaker": "Pig",
-            "text": "A basket tipped on the way to the farm stand. Eight carrots are still out in the fields. Bring them back before I close up.",
+            "text": "A basket tipped over and I lost eight carrots. Would you gather them for the farm stand?",
             "sprite": "visuals/processed/PIG_4_annoyed.png",
-            "reply": "I’ll gather all eight and meet you at the marker."
+            "reply": "I’ll get all eight."
           }
         ],
         "success": [
           {
             "speaker": "Pig",
-            "text": "That’s the whole basket. I can open the stand on time.",
+            "text": "Thanks for finding the whole basket’s worth. We can open on time.",
             "sprite": "visuals/processed/PIG_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the lane clear for customers.",
+            "text": "Happy to help, Pig.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -934,20 +934,20 @@
         "start": [
           {
             "speaker": "Sheep",
-            "text": "A fire’s burning beside the reading room. I’ve taken everyone out. The lane along the library is clear.",
+            "text": "There’s a fire at the library near the reading room. I’ve made sure everyone got out.",
             "sprite": "visuals/processed/SHEEP_5_distressed.png",
-            "reply": "I’ll come along the library lane."
+            "reply": "I’m on my way."
           }
         ],
         "success": [
           {
             "speaker": "Sheep",
-            "text": "The fire never reached the stacks. I’ll let the readers know when we can reopen.",
+            "text": "Everyone’s safe, and so are the books. Thank you for getting here so fast.",
             "sprite": "visuals/processed/SHEEP_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the entrance clear.",
+            "text": "You’re welcome, Sheep.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -995,20 +995,20 @@
         "start": [
           {
             "speaker": "Sheep",
-            "text": "The library door won’t open. Readers are waiting on the steps. Bring the truck to the library marker.",
+            "text": "The library door is jammed. Could you get it open? I have readers waiting.",
             "sprite": "visuals/processed/SHEEP_4_annoyed.png",
-            "reply": "I’ll meet you at the library."
+            "reply": "I can help with that."
           }
         ],
         "success": [
           {
             "speaker": "Sheep",
-            "text": "The door opens again. I’ll let the readers in.",
+            "text": "It opens again. Thanks, Bunny. The readers will be pleased.",
             "sprite": "visuals/processed/SHEEP_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll clear the entrance.",
+            "text": "Glad to help.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1054,15 +1054,15 @@
         "start": [
           {
             "speaker": "Sheep",
-            "text": "Six library books have turned up around the neighborhood. Bring them to the return marker so I can check them in.",
+            "text": "Six library books have turned up around the neighborhood. Could you collect them so I can check them in?",
             "sprite": "visuals/processed/SHEEP_4_annoyed.png",
-            "reply": "I’ll follow the markers and bring all six back."
+            "reply": "I’ll bring them back to you."
           }
         ],
         "success": [
           {
             "speaker": "Sheep",
-            "text": "Six books returned. I know who’s waiting for the first one.",
+            "text": "Six books returned. Someone’s been waiting all week for this one. Thank you.",
             "sprite": "visuals/processed/SHEEP_3_shelve.png"
           },
           {
@@ -1126,20 +1126,20 @@
         "start": [
           {
             "speaker": "Horse",
-            "text": "There’s a fire in the gym storeroom. I’ve moved the team out to the field and cleared the equipment entrance.",
+            "text": "There’s a fire in the gym storeroom. I’ve brought the team outside, and I’ve counted everyone.",
             "sprite": "visuals/processed/HORSE_5_distressed.png",
-            "reply": "I’ll use the equipment entrance."
+            "reply": "I’ll handle the fire."
           }
         ],
         "success": [
           {
             "speaker": "Horse",
-            "text": "The storeroom fire is out. We’ll finish practice on the field today.",
+            "text": "Thanks, Bunny. The whole team’s safe. We’ll finish practice outside.",
             "sprite": "visuals/processed/HORSE_3_balance.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll keep the doors clear.",
+            "text": "Glad everyone’s okay.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1187,20 +1187,20 @@
         "start": [
           {
             "speaker": "Horse",
-            "text": "The gym doors jammed before practice. The team is waiting at the Sports Center. Bring the truck to the entrance.",
+            "text": "The gym doors jammed before practice. The team’s here, but we can’t get them open.",
             "sprite": "visuals/processed/HORSE_4_annoyed.png",
-            "reply": "I’ll stop at the entrance marker."
+            "reply": "I’ll get those doors working."
           }
         ],
         "success": [
           {
             "speaker": "Horse",
-            "text": "The doors slide again. We can start practice.",
+            "text": "The doors slide again. Thanks for getting practice back on track.",
             "sprite": "visuals/processed/HORSE_2_vault.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll clear the entrance for the team.",
+            "text": "No problem, Coach.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "beaver": "visuals/processed/BEAVER_1_idle.png"
@@ -1248,20 +1248,20 @@
         "start": [
           {
             "speaker": "Horse",
-            "text": "A bag split before practice. Eight pom-poms are scattered around the sports park. Bring them to the team’s marker.",
+            "text": "Our practice bag split and we lost eight pom-poms. Can you help us find them?",
             "sprite": "visuals/processed/HORSE_4_annoyed.png",
-            "reply": "I’ll look around the park and bring them back."
+            "reply": "I’ll look for the whole set."
           }
         ],
         "success": [
           {
             "speaker": "Horse",
-            "text": "That’s the full set. The team can rehearse with it.",
+            "text": "That’s all eight. Thanks, Bunny. The team can rehearse with the full set.",
             "sprite": "visuals/processed/HORSE_3_balance.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave you to practice.",
+            "text": "Have a good practice.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1320,20 +1320,20 @@
         "start": [
           {
             "speaker": "Panda",
-            "text": "The annex training room is on fire. The crew is accounted for. Approach from the annex driveway.",
+            "text": "Fire in the annex training room. The crew is accounted for. Can you take the call?",
             "sprite": "visuals/processed/PANDA_5_distressed.png",
-            "reply": "I’ll take the annex driveway."
+            "reply": "I’ve got it, Chief."
           }
         ],
         "success": [
           {
             "speaker": "Panda",
-            "text": "The annex fire is out. I’ll have the crew check the training room.",
+            "text": "The annex fire is out and the crew is safe. Thanks for the quick response.",
             "sprite": "visuals/processed/PANDA_2_point.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll clear the driveway for them.",
+            "text": "All in a day’s work, Chief.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1522,20 +1522,20 @@
         "start": [
           {
             "speaker": "Pigeon",
-            "text": "A parcel shelf caught fire in the depot. I’ve stopped the loading crew at the gate. The loading lane is yours.",
+            "text": "A parcel shelf caught fire at the depot. The crew’s out and everyone’s accounted for.",
             "sprite": "visuals/processed/PIGEON_5_distressed.png",
-            "reply": "I’ll come in through the loading lane."
+            "reply": "I’ll take the call."
           }
         ],
         "success": [
           {
             "speaker": "Pigeon",
-            "text": "The fire stayed on one shelf. The rest of the route can still go out.",
+            "text": "Thanks for coming so fast. The crew’s safe and most of the mail made it through.",
             "sprite": "visuals/processed/PIGEON_2_deliver.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll move the truck before loading starts.",
+            "text": "You’re welcome, Pigeon.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1649,20 +1649,20 @@
         "start": [
           {
             "speaker": "Pigeon",
-            "text": "A mail tray tipped on the way into Brickworks. Seven letters are out on the route. Bring them to the post office for sorting.",
+            "text": "A mail tray tipped and seven letters went missing. Can you find them before the afternoon round?",
             "sprite": "visuals/processed/PIGEON_4_annoyed.png",
-            "reply": "I’ll bring all seven to Brickworks."
+            "reply": "I’ll find all seven."
           }
         ],
         "success": [
           {
             "speaker": "Pigeon",
-            "text": "Seven letters scanned. They’ll make the afternoon round.",
+            "text": "Seven letters scanned. Thanks for helping them make the afternoon round.",
             "sprite": "visuals/processed/PIGEON_2_deliver.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the loading lane clear.",
+            "text": "Anytime.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1721,20 +1721,20 @@
         "start": [
           {
             "speaker": "Koala",
-            "text": "The cafeteria toaster started a fire. I’ve sent the lunch crew outside and cleared the delivery entrance.",
+            "text": "The cafeteria toaster started a fire. The lunch crew is out, and everyone’s safe.",
             "sprite": "visuals/processed/KOALA_5_distressed.png",
-            "reply": "I’ll use the delivery entrance."
+            "reply": "I’ll handle it, Koala."
           }
         ],
         "success": [
           {
             "speaker": "Koala",
-            "text": "The kitchen fire is out. We’ll serve lunch outside while the room airs out.",
+            "text": "Thanks for taking care of the fire. We can still serve lunch outside.",
             "sprite": "visuals/processed/KOALA_3_push_cart.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the delivery entrance open.",
+            "text": "No problem. Glad everyone’s safe.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1782,20 +1782,20 @@
         "start": [
           {
             "speaker": "Koala",
-            "text": "A sink won’t stop leaking at the primary school. I’ve closed the room. Meet me at the school marker.",
+            "text": "A sink at the primary school won’t stop leaking. I’ve closed the room. Can you help me fix it?",
             "sprite": "visuals/processed/KOALA_4_annoyed.png",
-            "reply": "I’ll stop at the school marker."
+            "reply": "I’ll take a look."
           }
         ],
         "success": [
           {
             "speaker": "Koala",
-            "text": "The leak’s stopped. I can dry the floor and open the room again.",
+            "text": "The leak’s stopped. Thanks. Now I can dry the floor and open the room again.",
             "sprite": "visuals/processed/KOALA_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the entrance clear.",
+            "text": "Happy to help.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1841,20 +1841,20 @@
         "start": [
           {
             "speaker": "Koala",
-            "text": "Six tools from my cleaning cart are scattered around the school grounds. Bring them back to my marker before I lock up.",
+            "text": "Six tools fell off my cleaning cart. Could you collect them before I lock up?",
             "sprite": "visuals/processed/KOALA_4_annoyed.png",
-            "reply": "I’ll collect the tools and bring them back."
+            "reply": "I’ll find your tools."
           }
         ],
         "success": [
           {
             "speaker": "Koala",
-            "text": "All six are back on the cart. I can finish closing up.",
+            "text": "All six are back on the cart. Thanks for saving me the search.",
             "sprite": "visuals/processed/KOALA_2_carry.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave you to it.",
+            "text": "You’re welcome, Koala.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1913,20 +1913,20 @@
         "start": [
           {
             "speaker": "Fox",
-            "text": "The preschool garden shed has caught fire. The children are with their teachers out front. The garden side is clear.",
+            "text": "The preschool shed is on fire. The children are with their teachers, and everyone’s accounted for.",
             "sprite": "visuals/processed/FOX_5_distressed.png",
-            "reply": "I’ll approach from the garden side."
+            "reply": "I’m on my way, Fox."
           }
         ],
         "success": [
           {
             "speaker": "Fox",
-            "text": "The shed fire is out. I’ll tell the children why the garden is closed today.",
+            "text": "Thanks for coming so quickly. The children and teachers are all safe.",
             "sprite": "visuals/processed/FOX_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the entrance clear.",
+            "text": "I’m glad everybody’s okay.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2040,20 +2040,20 @@
         "start": [
           {
             "speaker": "Fox",
-            "text": "Seven art packs were set down around Cedar Park. The class needs them for tomorrow. Bring them to the preschool marker.",
+            "text": "We’re missing seven art packs for tomorrow’s class. Can you help me collect them?",
             "sprite": "visuals/processed/FOX_4_annoyed.png",
-            "reply": "I’ll collect all seven for the class."
+            "reply": "I’ll find them for the class."
           }
         ],
         "success": [
           {
             "speaker": "Fox",
-            "text": "That’s a pack for every table. Tomorrow’s lesson can go ahead.",
+            "text": "That’s a pack for every table. Thanks, Bunny. Tomorrow’s lesson can go ahead.",
             "sprite": "visuals/processed/FOX_3_organize.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave them with you.",
+            "text": "Have a good class.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2112,20 +2112,20 @@
         "start": [
           {
             "speaker": "Bear",
-            "text": "The science display caught fire during setup. My class is outside and the school entrance is clear.",
+            "text": "Our science display caught fire during setup. I’ve taken the class out and checked that everyone is safe.",
             "sprite": "visuals/processed/BEAR_5_distressed.png",
-            "reply": "I’ll come to the school entrance."
+            "reply": "I’ll take care of the fire."
           }
         ],
         "success": [
           {
             "speaker": "Bear",
-            "text": "The fire is out. I’ll move tomorrow’s lesson outside and leave the display alone.",
+            "text": "Thanks for getting it out so quickly. The class was relieved to hear it was over.",
             "sprite": "visuals/processed/BEAR_3_teach.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll clear the entrance for you.",
+            "text": "You’re welcome. I’m glad they’re safe.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2173,20 +2173,20 @@
         "start": [
           {
             "speaker": "Bear",
-            "text": "The school bell has stopped working. I’m sending someone to each classroom for now. Bring the truck to the bell controls marker.",
+            "text": "The school bell stopped working. We’re visiting each classroom to let them know when it’s time to go. Can you fix it?",
             "sprite": "visuals/processed/BEAR_4_annoyed.png",
-            "reply": "I’ll head to the school."
+            "reply": "I’ll see what I can do."
           }
         ],
         "success": [
           {
             "speaker": "Bear",
-            "text": "The bell works again. I can send everyone back to class on time.",
+            "text": "The bell’s working again. Thanks. You’ve saved us a lot of trips between classrooms.",
             "sprite": "visuals/processed/BEAR_3_teach.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll move the truck before the halls fill up.",
+            "text": "Glad I could help.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2232,20 +2232,20 @@
         "start": [
           {
             "speaker": "Bear",
-            "text": "Six pieces from my geometry set went missing near the school. Bring them back to Skyline Court and I can run the lesson as planned.",
+            "text": "Six pieces from my geometry set are missing. Could you find them? I need the full set for class.",
             "sprite": "visuals/processed/BEAR_4_annoyed.png",
-            "reply": "I’ll look for all six pieces."
+            "reply": "I’ll look for all six."
           }
         ],
         "success": [
           {
             "speaker": "Bear",
-            "text": "The set’s complete. I can put one piece on each table.",
+            "text": "The set’s complete. Thanks, Bunny. I can put one piece on each table.",
             "sprite": "visuals/processed/BEAR_3_teach.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the set with you.",
+            "text": "You’re welcome, Bear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2304,20 +2304,20 @@
         "start": [
           {
             "speaker": "Crow",
-            "text": "I saw flames through the clocktower’s lower window. The square is clear and I’ll keep it that way.",
+            "text": "I saw flames through the clocktower’s lower window. Everyone is out, but the fire’s still burning.",
             "sprite": "visuals/processed/CROW_5_distressed.png",
-            "reply": "I’ll approach through the square."
+            "reply": "I’m on it, Crow."
           }
         ],
         "success": [
           {
             "speaker": "Crow",
-            "text": "The flame never reached the clock. I’ll note where it started for the chief.",
+            "text": "Good thing you came quickly. Everyone’s safe, and the clock is still ticking. Thanks, Bunny.",
             "sprite": "visuals/processed/CROW_2_inspect.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the square clear.",
+            "text": "All in a day’s work.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2433,20 +2433,20 @@
         "start": [
           {
             "speaker": "Crow",
-            "text": "Seven clue cards are out around the square. Bring them to my marker. Together they should tell us where the trail ends.",
+            "text": "Seven clue cards are missing. Can you find the set? Together they should tell us where the trail ends.",
             "sprite": "visuals/processed/CROW_4_annoyed.png",
-            "reply": "I’ll bring you the full set."
+            "reply": "I’ll see what I can turn up."
           }
         ],
         "success": [
           {
             "speaker": "Crow",
-            "text": "All seven fit. The trail ends right where it started.",
+            "text": "All seven fit. The trail ends right where it started. Thanks for helping me put it together.",
             "sprite": "visuals/processed/CROW_2_inspect.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the cards with you.",
+            "text": "Glad we cracked it.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2505,20 +2505,20 @@
         "start": [
           {
             "speaker": "Kangaroo",
-            "text": "A stack of crates caught fire on the site. My crew is outside the fence. I’ve pulled the gate open for the truck.",
+            "text": "A stack of crates caught fire at the building site. My crew is out and everyone’s accounted for.",
             "sprite": "visuals/processed/KANGAROO_5_distressed.png",
-            "reply": "I’ll use the site gate."
+            "reply": "I’ll handle the fire."
           }
         ],
         "success": [
           {
             "speaker": "Kangaroo",
-            "text": "Nothing beyond the crate stack caught. I’ll keep the crew out while we check the site.",
+            "text": "Everyone’s safe, and the fire didn’t spread past the crates. Thanks for the fast response.",
             "sprite": "visuals/processed/KANGAROO_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the gate clear.",
+            "text": "Anytime, Kangaroo.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2566,20 +2566,20 @@
         "start": [
           {
             "speaker": "Kangaroo",
-            "text": "A section of the footbridge is loose. My crew has closed both ends. Bring the truck to the crossing marker.",
+            "text": "Part of the walkway is loose. We’ve stopped people using it. Could you help us fix it?",
             "sprite": "visuals/processed/KANGAROO_5_distressed.png",
-            "reply": "I’ll meet you at the crossing."
+            "reply": "I’ll help you get it steady."
           }
         ],
         "success": [
           {
             "speaker": "Kangaroo",
-            "text": "The walkway is steady again. We can open both ends.",
+            "text": "The walkway’s steady again. Thanks for helping us get it open.",
             "sprite": "visuals/processed/KANGAROO_2_drill.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll move out before anyone crosses.",
+            "text": "No problem.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2625,20 +2625,20 @@
         "start": [
           {
             "speaker": "Kangaroo",
-            "text": "Eight boxes of screws slid off a pallet. Bring them back to the construction zone. The crew needs them for the next section.",
+            "text": "Eight boxes of screws slid off a pallet. Can you find them? The crew needs them for the next section.",
             "sprite": "visuals/processed/KANGAROO_5_distressed.png",
-            "reply": "I’ll collect the boxes and bring them to the crew."
+            "reply": "I’ll get those boxes back to you."
           }
         ],
         "success": [
           {
             "speaker": "Kangaroo",
-            "text": "Eight boxes. The crew can finish the section before shift change.",
+            "text": "All eight. Thanks, Bunny. We can finish the section before shift change.",
             "sprite": "visuals/processed/KANGAROO_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the unloading area clear.",
+            "text": "Glad I could help the crew.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2697,20 +2697,20 @@
         "start": [
           {
             "speaker": "Granny Cheetah",
-            "text": "My oven caught fire. We’re all downstairs, and there’s room for your truck outside. Dinner may be late.",
+            "text": "My oven caught fire. Everyone’s out. As for dinner, I think we’ll make other plans.",
             "sprite": "visuals/processed/CHEETAH_5_distressed.png",
-            "reply": "I’ll come to the apartment entrance."
+            "reply": "I’m on my way, Granny."
           }
         ],
         "success": [
           {
             "speaker": "Granny Cheetah",
-            "text": "The kitchen fire is out. I think I’ll order dinner.",
+            "text": "Thank you, Bunny. Everyone’s safe. I think I’ll take the evening off from cooking.",
             "sprite": "visuals/processed/CHEETAH_2_wave.png"
           },
           {
             "speaker": "Player",
-            "text": "That sounds sensible.",
+            "text": "You’re welcome, Granny. Enjoy the evening off.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2758,20 +2758,20 @@
         "start": [
           {
             "speaker": "Granny Cheetah",
-            "text": "The elevator has stopped. I can take the stairs, but some of my neighbors can’t. Bring the truck to the apartment entrance.",
+            "text": "The elevator’s stopped. I can manage the stairs, but some of my neighbors can’t. Can you get it running again?",
             "sprite": "visuals/processed/CHEETAH_4_annoyed.png",
-            "reply": "I’ll stop at the entrance marker."
+            "reply": "I’ll take a look at it."
           }
         ],
         "success": [
           {
             "speaker": "Granny Cheetah",
-            "text": "It’s running. I’ll let the neighbors know they can come down.",
+            "text": "It’s running. Thank you, Bunny. Some of us have been waiting all morning to go out.",
             "sprite": "visuals/processed/CHEETAH_2_wave.png"
           },
           {
             "speaker": "Player",
-            "text": "I’ll leave the entrance clear.",
+            "text": "I’m glad it’s working again.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2817,15 +2817,15 @@
         "start": [
           {
             "speaker": "Granny Cheetah",
-            "text": "Six of my old postcards blew away near the apartments. I remember where they came from. I’d like to have them back.",
+            "text": "Six of my old postcards blew away. I remember where they came from. I’d like to have them back.",
             "sprite": "visuals/processed/CHEETAH_4_annoyed.png",
-            "reply": "I’ll find the postcards and bring them to you."
+            "reply": "I’ll look for your postcards."
           }
         ],
         "success": [
           {
             "speaker": "Granny Cheetah",
-            "text": "All six. This one’s from the year the station opened. I’ll show you sometime.",
+            "text": "All six. Thank you. This one’s from the year the station opened. I’ll show you sometime.",
             "sprite": "visuals/processed/CHEETAH_1_idle.png"
           },
           {
