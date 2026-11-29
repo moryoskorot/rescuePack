@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ecf7f6">
+    <title>Kidsim · Rescue Pack</title>
+    <link rel="icon" href="./assets/fire.png">
+  </head>
+  <body>
+    <main class="game" aria-label="Kidsim firefighter tutorial">
+      <header class="hud">
+        <section class="lesson">
+          <div class="guide-frame"><img class="guide" alt="" src="./assets/bunny-guide.png"></div>
+          <div class="lesson-copy">
+            <p class="game-name">Kidsim</p>
+            <h1 id="instruction" aria-live="polite">Getting the truck ready…</h1>
+          </div>
+          <div class="lesson-art">
+            <img id="lesson-icon" alt="" src="./assets/hose-kit.png">
+            <progress id="fire-progress" max="60" value="60" aria-label="Fire strength" hidden></progress>
+          </div>
+        </section>
+        <aside class="bindings" aria-label="Controls">
+          <div class="binding">
+            <span class="keys" id="drive-keys"><kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd></span>
+            <span>Drive</span>
+          </div>
+          <div class="binding" id="spray-binding" hidden>
+            <span class="keys" id="spray-keys"><kbd>Space</kbd></span>
+            <span>Spray</span>
+          </div>
+        </aside>
+      </header>
+      <div class="playfield">
+        <div class="touch-rail drive-rail">
+          <div class="dpad" id="dpad" role="group" aria-label="Drive the firetruck">
+            <button type="button" data-direction="up" aria-label="Drive up">↑</button>
+            <button type="button" data-direction="left" aria-label="Drive left">←</button>
+            <button type="button" data-direction="down" aria-label="Drive down">↓</button>
+            <button type="button" data-direction="right" aria-label="Drive right">→</button>
+          </div>
+        </div>
+        <section class="town" aria-label="Town">
+          <div class="marker" id="station-label" aria-hidden="true" hidden>Fire station</div>
+          <div class="marker destination" id="destination" aria-hidden="true" hidden>
+            <img id="destination-icon" alt="" src="./assets/hose-kit.png">
+            <span id="destination-label"></span>
+          </div>
+          <div class="load-error" id="load-error" hidden>
+            <p>We couldn’t get the truck ready.</p>
+            <button type="button" data-retry>Try again</button>
+          </div>
+        </section>
+        <div class="touch-rail spray-rail">
+          <button class="spray-button" id="spray-button" type="button" hidden>
+            <img alt="" src="./assets/water.png">
+            Spray
+          </button>
+        </div>
+      </div>
+    </main>
+    <div class="rotate" role="status">
+      <span aria-hidden="true">↻</span>
+      <p>Turn your screen sideways</p>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
