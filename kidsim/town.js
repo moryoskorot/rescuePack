@@ -7,7 +7,7 @@ import { ARRIVAL_RADIUS, DIRECTIONS, FIRE_STRENGTH, HYDRANTS, KIT, LESSON_ARROW_
 const GROUND = 0.11;
 const BOARD_WIDTH = 109;
 const BOARD_DEPTH = 56;
-const CLOSE_ZOOM = 1.65;
+const CLOSE_ZOOM = 2.35;
 const assets = import.meta.env.BASE_URL + 'assets/';
 const colors = {
   board: 0x8ba878,

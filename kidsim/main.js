@@ -26,7 +26,7 @@ const viewStatus = document.querySelector('.view-status');
 
 game.addEventListener('contextmenu', event => event.preventDefault());
 
-let zoomed = false;
+let zoomed = zoomButton.getAttribute('aria-pressed') === 'true';
 zoomButton.addEventListener('click', event => {
   zoomed = !zoomed;
   zoomButton.setAttribute('aria-pressed', String(zoomed));
