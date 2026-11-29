@@ -315,23 +315,24 @@ export async function createTown(host, houses, fireImage) {
       const strength = fireStrength / FIRE_STRENGTH;
       sprayRing.position.x = fireHouse.approach.x;
       sprayRing.position.z = fireHouse.approach.z;
-      const wallZ = fireHouse.z + Math.sign(fireHouse.z) * bounds.depth * 0.28;
+      const roofY = bounds.height + 0.25;
+      const roofZ = fireHouse.z + Math.sign(fireHouse.z) * bounds.depth * 0.18;
       flames.forEach((flame, i) => {
         const size = (2.8 + (i === 1 ? 0.8 : 0)) * (0.38 + strength * 0.62);
         const flicker = 1 + Math.sin(motionTime * (7 + i) + i) * 0.12;
-        flame.position.set(fireHouse.x + (i - 1) * 1.45, bounds.height * 0.76, wallZ + (i - 1) * 0.47);
+        flame.position.set(fireHouse.x + (i - 1) * 1.45, roofY, roofZ + (i - 1) * 0.47);
         flame.scale.set(size, size * flicker, 1);
         flame.material.rotation = Math.sin(motionTime * 3 + i) * 0.17;
       });
       smoke.forEach((puff, i) => {
         const rise = (motionTime * 0.63 + i / smoke.length) % 1;
-        puff.position.set(fireHouse.x + rise * 2.9 - 0.6, bounds.height + 0.65 + rise * 5, wallZ - rise);
+        puff.position.set(fireHouse.x + rise * 2.9 - 0.6, roofY + 0.4 + rise * 5, roofZ - rise);
         puff.scale.setScalar(0.65 + rise * 1.03);
         puff.material.opacity = (1 - rise) * (0.19 + strength * 0.26);
       });
       if (spraying) {
         firetruckNozzleWorld(truckModel, nozzle);
-        impact.set(fireHouse.x, bounds.height * 0.76, wallZ);
+        impact.set(fireHouse.x, roofY, roofZ);
         drops.forEach((drop, i) => {
           const t = (time * 2.8 + i / drops.length) % 1;
           const arch = Math.sin(t * Math.PI);
@@ -339,7 +340,7 @@ export async function createTown(host, houses, fireImage) {
           drop.position.y += arch * 3.15;
           drop.position.x += Math.sin(i * 1.8) * arch * 0.32;
           drop.position.z += Math.cos(i * 1.3) * arch * 0.35;
-          drop.scale.setScalar(0.19 + (i % 4) * 0.052);
+          drop.scale.setScalar(0.27 + (i % 4) * 0.052);
         });
       }
     }

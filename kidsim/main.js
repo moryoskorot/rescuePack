@@ -82,7 +82,6 @@ function updateHud(state, input, close) {
     shownPrompt = prompt;
   }
   if (shownPhase !== phase) {
-    marker.hidden = phase === 'celebrate';
     marker.dataset.phase = phase;
     markerLabel.textContent = prompts[phase].marker ?? '';
     markerIcon.src = prompts[phase].image;
@@ -92,6 +91,7 @@ function updateHud(state, input, close) {
     fireProgress.hidden = !fire;
     shownPhase = phase;
   }
+  marker.hidden = phase === 'celebrate' || close;
   if (fire) fireProgress.value = fireStrength;
   sprayButton.classList.toggle('in-range', close);
   if (shownDirection !== input.direction) {
@@ -121,16 +121,18 @@ async function run() {
       updateHud(state, input, close);
       town.render(state, time / 1000, close);
       if (!stationLabel.hidden) town.project(stationLabel, STATION.x, 6.9, STATION.z);
-      switch (state.phase) {
-        case 'pickup':
-          town.project(marker, KIT.x, 4.2, KIT.z);
-          break;
-        case 'return':
-          town.project(marker, STATION.x, 7.5, STATION.z);
-          break;
-        case 'fire':
-          town.project(marker, state.fireHouse.x, 7.5, state.fireHouse.z);
-          break;
+      if (!marker.hidden) {
+        switch (state.phase) {
+          case 'pickup':
+            town.project(marker, KIT.x, 4.2, KIT.z);
+            break;
+          case 'return':
+            town.project(marker, STATION.x, 7.5, STATION.z);
+            break;
+          case 'fire':
+            town.project(marker, state.fireHouse.x, 9, state.fireHouse.z);
+            break;
+        }
       }
     }
     requestAnimationFrame(frame);
