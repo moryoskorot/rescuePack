@@ -1,4 +1,5 @@
 import { WATER_TUNING_DEFAULTS } from '../src/water-tuning-config.js';
+import { createRoadNavigation, createRoadRouter } from '../src/road-navigation.js';
 
 export const DIRECTIONS = Object.freeze({
   up: { x: 0, z: -1, heading: Math.PI },
@@ -27,6 +28,10 @@ const ARROW_FADE_SECONDS = 0.4;
 const ARROW_PASS_CLEARANCE = 0.5;
 const HOUSE_TYPES = ['a', 'c', 'e', 'h', 'i', 'j', 'l', 'o', 'p', 'q', 'r'];
 const LIMITS = { x: 52, z: 26 };
+const findFireRoute = createRoadRouter(
+  ROAD_X.map(x => ({ x, minZ: ROAD_Z[0], maxZ: ROAD_Z.at(-1) })),
+  ROAD_Z.map(z => ({ z, minX: ROAD_X[0], maxX: ROAD_X.at(-1) })),
+);
 
 export function createNeighborhood(random = Math.random) {
   const types = [...HOUSE_TYPES];
@@ -75,12 +80,19 @@ export function createTutorial(houses, obstacles, random = Math.random) {
     phase: 'pickup',
     player: { ...START, direction: 'right' },
     arrowOpacity: LESSON_ARROW_X.map(() => 1),
+    fireArrows: [],
     fireHouse: null,
     fireStrength: 0,
     spraying: false,
   };
   let celebrationLeft = 0;
   let routeProgress = START.x;
+  let fireObjectives;
+  const fireNavigation = createRoadNavigation({
+    findRoute: findFireRoute,
+    lookAhead: Infinity,
+    trackingWidth: ROAD_WIDTH / 2 + 1,
+  });
 
   function updateLessonArrows(seconds, sign) {
     if (Math.abs(state.player.z - START.z) <= ROAD_WIDTH / 2) {
@@ -96,6 +108,7 @@ export function createTutorial(houses, obstacles, random = Math.random) {
   function startFire() {
     const options = houses.filter(house => house !== state.fireHouse);
     state.fireHouse = options[Math.floor(random() * options.length)];
+    fireObjectives = [{ ...state.fireHouse.approach, id: state.fireHouse.id, color: 'blue' }];
     state.fireStrength = FIRE_STRENGTH;
     state.phase = 'fire';
   }
@@ -126,6 +139,8 @@ export function createTutorial(houses, obstacles, random = Math.random) {
             state.fireStrength = 0;
             state.spraying = false;
             state.phase = 'celebrate';
+            state.fireArrows = [];
+            fireNavigation.clear();
             celebrationLeft = CELEBRATION_SECONDS;
           }
           break;
@@ -133,6 +148,10 @@ export function createTutorial(houses, obstacles, random = Math.random) {
           celebrationLeft -= seconds;
           if (celebrationLeft <= 0) startFire();
           break;
+      }
+      if (state.phase === 'fire') {
+        const { x, z } = state.player;
+        state.fireArrows = fireNavigation.update({ x, z }, canSpray(state) ? [] : fireObjectives, seconds);
       }
     },
   };

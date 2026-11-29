@@ -131,7 +131,7 @@ function ring(radius, fill, outline) {
   return marker;
 }
 
-function addRouteChevrons(scene) {
+function createRouteChevrons(scene) {
   const route = new THREE.Group();
   const shape = new THREE.Shape();
   shape.moveTo(-1.05, -0.95);
@@ -141,18 +141,44 @@ function addRouteChevrons(scene) {
   shape.lineTo(-1.05, 0.95);
   shape.lineTo(-0.05, 0);
   shape.closePath();
-  const geometry = new THREE.ShapeGeometry(shape);
-  for (const x of LESSON_ARROW_X) {
+  const geometry = new THREE.ShapeGeometry(shape).translate(0.165, 0, 0);
+  const lessonColor = new THREE.Color(0xffdc65);
+  const fireColor = new THREE.Color(0x7cdeff);
+  const peakColor = new THREE.Color(0xffffff);
+  const lessonRoutes = {
+    pickup: LESSON_ARROW_X.map(x => ({ x, z: -1.55, dx: 1, dz: 0, metre: x - START.x })),
+    return: LESSON_ARROW_X.map(x => ({ x, z: -1.55, dx: -1, dz: 0, metre: KIT.x - x })),
+  };
+  scene.add(route);
+
+  function addArrow() {
     const arrow = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
-      color: 0xffe185, transparent: true, depthWrite: false,
+      transparent: true, depthWrite: false,
     }));
-    arrow.position.set(x, GROUND + 0.045, -1.55);
     arrow.rotation.order = 'YXZ';
     arrow.rotation.x = -Math.PI / 2;
     route.add(arrow);
+    return arrow;
   }
-  scene.add(route);
-  return route;
+
+  return function update(state, pulseTime) {
+    const lesson = lessonRoutes[state.phase];
+    const markers = lesson ?? state.fireArrows;
+    const baseColor = lesson ? lessonColor : fireColor;
+    for (const [i, { x, z, dx, dz, metre, opacity }] of markers.entries()) {
+      const arrow = route.children[i] ?? addArrow();
+      const fade = lesson ? state.arrowOpacity[i] : opacity;
+      // Delay the crest by distance along the route so it travels toward the goal.
+      const pulse = pulseTime === undefined ? 0.35 : (0.5 + 0.5 * Math.cos((pulseTime * 21 - metre) * Math.PI * 2 / 38)) ** 3;
+      arrow.visible = fade > 0;
+      arrow.position.set(x, GROUND + 0.045, z);
+      arrow.rotation.y = Math.atan2(-dz, dx);
+      arrow.scale.setScalar(1.45 + pulse * 0.45);
+      arrow.material.color.copy(baseColor).lerp(peakColor, pulse * 0.65);
+      arrow.material.opacity = fade * (0.82 + pulse * 0.18);
+    }
+    for (let i = markers.length; i < route.children.length; i++) route.children[i].visible = false;
+  };
 }
 
 function makeKit(scene) {
@@ -229,7 +255,7 @@ export async function createTown(host, houses, fireImage) {
   const kit = makeKit(scene);
   const lessonRing = ring(ARRIVAL_RADIUS, 0xffc24c, 0xffde6c);
   const sprayRing = ring(SPRAY_RADIUS, 0x45d1f6, 0x7be7ff);
-  const route = addRouteChevrons(scene);
+  const updateRoute = createRouteChevrons(scene);
   scene.add(lessonRing, sprayRing);
 
   const smokeMaterial = new THREE.MeshBasicMaterial({ color: 0x79828c, transparent: true, depthWrite: false });
@@ -300,14 +326,7 @@ export async function createTown(host, houses, fireImage) {
     truck.rotation.y = DIRECTIONS[player.direction].heading;
     kit.visible = pickup;
     kit.position.y = 0.91 + Math.sin(motionTime * 3) * 0.13;
-    route.visible = pickup || returning;
-    if (route.visible) {
-      for (const [i, arrow] of route.children.entries()) {
-        arrow.rotation.y = returning ? Math.PI : 0;
-        arrow.material.opacity = state.arrowOpacity[i];
-        arrow.visible = arrow.material.opacity > 0;
-      }
-    }
+    updateRoute(state, reducedMotion.matches ? undefined : time);
     lessonRing.visible = pickup || returning;
     const goal = pickup ? KIT : START;
     lessonRing.position.x = goal.x;

@@ -235,18 +235,19 @@ kbd {
 .spray-rail::before { grid-area: 1 / 1; content: ""; width: clamp(62px, 10vw, 105px); }
 
 .dpad {
+  --button-size: clamp(44px, 7vw, 66px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(3, var(--button-size));
+  grid-template-rows: repeat(2, var(--button-size));
   grid-template-areas: ". up ." "left down right";
-  gap: 3px;
+  gap: 6px;
   touch-action: none;
 }
 
 .dpad button[data-direction="up"] { grid-area: up; }
-.dpad button[data-direction="left"] { grid-area: left; }
-.dpad button[data-direction="down"] { grid-area: down; }
-.dpad button[data-direction="right"] { grid-area: right; }
+.dpad button[data-direction="left"] { grid-area: left; --arrow-turn: -90deg; }
+.dpad button[data-direction="down"] { grid-area: down; --arrow-turn: 180deg; }
+.dpad button[data-direction="right"] { grid-area: right; --arrow-turn: 90deg; }
 
 button {
   touch-action: none;
@@ -269,13 +270,21 @@ button {
 }
 
 .dpad button {
-  width: clamp(44px, 7vw, 66px);
-  height: clamp(44px, 7vw, 66px);
   padding: 0;
-  font-size: clamp(22px, 4vw, 34px);
+  border-bottom: 2px solid #98b1bd;
+  box-shadow: 0 3px 0 #466a7b;
 }
 
-.dpad button.is-held { background: #ffdc83; border-color: #ad6d30; }
+.dpad button::before {
+  content: "";
+  width: 53%;
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 45%, 86% 60%, 61% 37%, 61% 100%, 39% 100%, 39% 37%, 14% 60%, 0 45%);
+  transform: rotate(var(--arrow-turn, 0deg));
+}
+
+.dpad button.is-held { background: #ffdc83; border-color: #ad6d30; box-shadow: 0 3px 0 #ad6d30; }
 
 .spray-button {
   grid-area: 1 / 1;

@@ -3,11 +3,8 @@ import { AVENUE_SEGMENTS, ROAD_CURVES, SIDEWALK_OUTER, STREET_SEGMENTS } from '.
 const TAU = Math.PI * 2;
 const EPSILON = 1e-6;
 const spacing = 5;
-const lookAhead = 60;
 const fadeTime = .4;
 const passClearance = .5;
-// A truck can straddle the curb while still following the street.
-const trackingWidth = SIDEWALK_OUTER + 1.5;
 const markerAlignment = .2;
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -40,7 +37,7 @@ function circular({ x, z, radius, start, end }) {
   };
 }
 
-function roadGraph() {
+function roadGraph(avenues, streets, curves) {
   const nodes = new Map();
   const edges = [];
   function nodeAt({ x, z }) {
@@ -62,23 +59,21 @@ function roadGraph() {
       addEdge(straight(pointAt(sorted[i - 1]), pointAt(sorted[i])), 'straight');
     }
   }
-  for (const { x, minZ, maxZ } of AVENUE_SEGMENTS) {
-    const crosses = STREET_SEGMENTS.filter(road => road.minX <= x && x <= road.maxX
+  for (const { x, minZ, maxZ } of avenues) {
+    const crosses = streets.filter(road => road.minX <= x && x <= road.maxX
       && minZ <= road.z && road.z <= maxZ);
     addLine([minZ, ...crosses.map(road => road.z), maxZ], z => ({ x, z }));
   }
-  for (const { z, minX, maxX } of STREET_SEGMENTS) {
-    const crosses = AVENUE_SEGMENTS.filter(road => road.minZ <= z && z <= road.maxZ
+  for (const { z, minX, maxX } of streets) {
+    const crosses = avenues.filter(road => road.minZ <= z && z <= road.maxZ
       && minX <= road.x && road.x <= maxX);
     addLine([minX, ...crosses.map(road => road.x), maxX], x => ({ x, z }));
   }
-  for (const curve of ROAD_CURVES) addEdge(circular(curve), 'curve');
+  for (const curve of curves) addEdge(circular(curve), 'curve');
   return { nodes: [...nodes.values()], edges };
 }
 
-const graph = roadGraph();
-
-function roadApproaches(point) {
+function roadApproaches(graph, point) {
   let closest = Infinity;
   const choices = graph.edges.map(edge => {
     const metre = clamp(edge.project(point), 0, edge.length);
@@ -90,7 +85,7 @@ function roadApproaches(point) {
   return choices.filter(choice => choice.offset < closest + .25);
 }
 
-function roadPaths(starts) {
+function roadPaths(graph, starts) {
   const paths = new Map();
   const pending = new Set(graph.nodes);
   function relax(node, length, previous, edge, from, to) {
@@ -157,10 +152,10 @@ function routePieces(end) {
   return { length, sections };
 }
 
-export function findRoadRoute(position, objectives) {
+function findRoadRouteOnGraph(graph, position, objectives) {
   if (!objectives.length) return null;
-  const starts = roadApproaches(position);
-  const paths = roadPaths(starts);
+  const starts = roadApproaches(graph, position);
+  const paths = roadPaths(graph, starts);
   let best;
   function consider(objective, approach, from, previous, length) {
     if (length < (best?.length ?? Infinity)) {
@@ -168,7 +163,7 @@ export function findRoadRoute(position, objectives) {
     }
   }
   for (const objective of objectives) {
-    for (const approach of roadApproaches(objective)) {
+    for (const approach of roadApproaches(graph, objective)) {
       const { edge, metre, offset } = approach;
       for (const start of starts) {
         if (start.edge === edge) {
@@ -209,6 +204,17 @@ export function findRoadRoute(position, objectives) {
   };
 }
 
+export function createRoadRouter(avenues, streets, curves = []) {
+  const graph = roadGraph(avenues, streets, curves);
+  return (position, objectives) => findRoadRouteOnGraph(graph, position, objectives);
+}
+
+let cityRouter;
+export function findRoadRoute(position, objectives) {
+  cityRouter ??= createRoadRouter(AVENUE_SEGMENTS, STREET_SEGMENTS, ROAD_CURVES);
+  return cityRouter(position, objectives);
+}
+
 export function navigationObjectives(mission, progress, activeFireIds, burning, fireSitesById) {
   if (!mission || progress.stage === 'complete') return [];
   if (mission.type === 'fire') {
@@ -226,7 +232,12 @@ export function navigationObjectives(mission, progress, activeFireIds, burning, 
   return blue(mission.target, 'destination');
 }
 
-export function createRoadNavigation() {
+export function createRoadNavigation({
+  findRoute = findRoadRoute,
+  lookAhead = 60,
+  // A truck can straddle the curb while still following the street.
+  trackingWidth = SIDEWALK_OUTER + 1.5,
+} = {}) {
   let route, objectiveKey, markers, retiring, firstMarker, nextMarker, positionAtPlan, previousPosition;
   let projected, progress, offRouteTime;
   function clear() {
@@ -252,7 +263,7 @@ export function createRoadNavigation() {
   function plan(position, objectives, key) {
     const previous = markers;
     const rerouting = Boolean(route);
-    route = findRoadRoute(position, objectives);
+    route = findRoute(position, objectives);
     objectiveKey = key;
     markers = [];
     projected = progress = offRouteTime = 0;

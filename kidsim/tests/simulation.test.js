@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  FIRE_STRENGTH, KIT, HYDRANTS, ROAD_X, ROAD_Z, START, STATION, TRUCK_RADIUS, TRUCK_SPEED, WATER_POWER,
+  FIRE_STRENGTH, KIT, HYDRANTS, ROAD_WIDTH, ROAD_X, ROAD_Z, SPRAY_RADIUS, START, STATION, TRUCK_RADIUS, TRUCK_SPEED, WATER_POWER,
   canSpray, createNeighborhood, createTutorial,
 } from '../simulation.js';
 
@@ -99,6 +99,32 @@ test('driving past the lesson arrows on a parallel road leaves them visible', ()
   assert.ok(game.state.arrowOpacity.every(opacity => opacity === 1));
 });
 
+test('every fire has an arrow route along the roads to its spray ring', () => {
+  for (let i = 0; i < 7; i++) {
+    const game = setup(() => i / 7);
+    finishPickup(game);
+    const { fireArrows, fireHouse } = game.state;
+    assert.equal(fireHouse, game.houses[i]);
+    assert.ok(fireArrows.some(arrow => arrow.dz * fireHouse.approach.z > 0.9));
+    for (const { x, z } of fireArrows) {
+      assert.ok(ROAD_X.some(road => Math.abs(x - road) < ROAD_WIDTH / 2)
+        || ROAD_Z.some(road => Math.abs(z - road) < ROAD_WIDTH / 2));
+    }
+    const last = fireArrows.at(-1);
+    assert.ok(Math.hypot(last.x - fireHouse.approach.x, last.z - fireHouse.approach.z) <= SPRAY_RADIUS + 1.3);
+  }
+});
+
+test('fire arrows fade on passage and recalculate if the truck misses a turn', () => {
+  const game = setup();
+  finishPickup(game);
+  const first = game.state.fireArrows[0];
+  for (let step = 0; step < 14; step++) game.step(0.05, { direction: 'right' });
+  assert.ok(!game.state.fireArrows.includes(first));
+  for (let step = 0; step < 25; step++) game.step(0.05, { direction: 'right' });
+  assert.ok(game.state.fireArrows.some(arrow => !arrow.fading && arrow.z < -6 && Math.abs(arrow.x) < 1));
+});
+
 test('the hose requires holding spray in range and clears the fire at three times the default rate', () => {
   const game = setup();
   finishPickup(game);
@@ -112,6 +138,7 @@ test('the hose requires holding spray in range and clears the fire at three time
   game.step(22 / TRUCK_SPEED, { direction: 'up' });
   game.step(12 / TRUCK_SPEED, { direction: 'left' });
   assert.equal(canSpray(game.state), true);
+  assert.deepEqual(game.state.fireArrows, []);
   game.step(4);
   assert.equal(game.state.fireStrength, FIRE_STRENGTH);
   game.step(1, { spray: true });
@@ -138,11 +165,13 @@ test('fires keep cycling, exclude the last home, and start with a full fire each
     Object.assign(game.state.player, previous.approach);
     game.step(FIRE_STRENGTH / WATER_POWER, { spray: true });
     assert.equal(game.state.phase, 'celebrate');
+    assert.deepEqual(game.state.fireArrows, []);
     roll = fire % 2 ? 0 : 0.99;
     game.step(2);
     assert.equal(game.state.phase, 'fire');
     assert.ok(game.houses.includes(game.state.fireHouse));
     assert.notEqual(game.state.fireHouse, previous);
     assert.equal(game.state.fireStrength, FIRE_STRENGTH);
+    assert.ok(game.state.fireArrows.length);
   }
 });
