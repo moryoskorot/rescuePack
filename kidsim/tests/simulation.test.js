@@ -71,6 +71,34 @@ test('pickup and return advance only on arrival, without a button', () => {
   assert.equal(game.state.player.z, START.z);
 });
 
+test('lesson arrows fade as the truck passes and reset for the return trip', () => {
+  const game = setup();
+  const { arrowOpacity } = game.state;
+  game.step(7 / TRUCK_SPEED, { direction: 'right' });
+  assert.ok(arrowOpacity.every(opacity => opacity === 1), 'the first arrow is still under the truck');
+  game.step(0.1, { direction: 'right' });
+  assert.equal(arrowOpacity[0], 0.75);
+  assert.equal(arrowOpacity[1], 1);
+  game.step(0.4, { direction: 'left' });
+  assert.equal(arrowOpacity[0], 0, 'reversing does not restore passed arrows');
+
+  game.step(5, { direction: 'right' });
+  assert.equal(game.state.phase, 'return');
+  assert.ok(arrowOpacity.every(opacity => opacity === 1));
+  game.step(0.9, { direction: 'left' });
+  assert.equal(arrowOpacity.at(-1), 0);
+  assert.equal(arrowOpacity.at(-2), 1);
+});
+
+test('driving past the lesson arrows on a parallel road leaves them visible', () => {
+  const game = setup();
+  game.step((START.x - ROAD_X[0]) / TRUCK_SPEED, { direction: 'left' });
+  game.step(22 / TRUCK_SPEED, { direction: 'down' });
+  assert.equal(game.state.player.z, 22);
+  game.step(2, { direction: 'right' });
+  assert.ok(game.state.arrowOpacity.every(opacity => opacity === 1));
+});
+
 test('the hose requires holding spray in range and clears the fire at three times the default rate', () => {
   const game = setup();
   finishPickup(game);

@@ -21,6 +21,8 @@ const marker = document.querySelector('#destination');
 const markerIcon = document.querySelector('#destination-icon');
 const markerLabel = document.querySelector('#destination-label');
 
+game.addEventListener('contextmenu', event => event.preventDefault());
+
 const coarsePointer = matchMedia('(any-pointer: coarse)');
 const portrait = matchMedia('(orientation: portrait)');
 let touchUsed = false;

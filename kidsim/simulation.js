@@ -13,6 +13,7 @@ export const ROAD_WIDTH = 7;
 export const STATION = { x: -36, z: -11, width: 14, depth: 9 };
 export const START = { x: -36, z: 0 };
 export const KIT = { x: 42, z: 0 };
+export const LESSON_ARROW_X = [-29, -19, -8, 8, 19, 31];
 export const HYDRANTS = [{ x: -43, z: 4 }, { x: 4.6, z: 4 }, { x: 43, z: 4 }];
 export const TRUCK_RADIUS = 2.4;
 export const TRUCK_SPEED = 15;
@@ -22,6 +23,8 @@ export const FIRE_STRENGTH = 60;
 export const WATER_POWER = 3 * WATER_TUNING_DEFAULTS.projectilesPerSecond * WATER_TUNING_DEFAULTS.extinguishPerProjectile;
 
 const CELEBRATION_SECONDS = 1.45;
+const ARROW_FADE_SECONDS = 0.4;
+const ARROW_PASS_CLEARANCE = 0.5;
 const HOUSE_TYPES = ['a', 'c', 'e', 'h', 'i', 'j', 'l', 'o', 'p', 'q', 'r'];
 const LIMITS = { x: 52, z: 26 };
 
@@ -71,11 +74,24 @@ export function createTutorial(houses, obstacles, random = Math.random) {
   const state = {
     phase: 'pickup',
     player: { ...START, direction: 'right' },
+    arrowOpacity: LESSON_ARROW_X.map(() => 1),
     fireHouse: null,
     fireStrength: 0,
     spraying: false,
   };
   let celebrationLeft = 0;
+  let routeProgress = START.x;
+
+  function updateLessonArrows(seconds, sign) {
+    if (Math.abs(state.player.z - START.z) <= ROAD_WIDTH / 2) {
+      routeProgress = Math.max(routeProgress, sign * state.player.x);
+    }
+    for (const [i, x] of LESSON_ARROW_X.entries()) {
+      if (routeProgress >= sign * x + ARROW_PASS_CLEARANCE) {
+        state.arrowOpacity[i] = Math.max(0, state.arrowOpacity[i] - seconds / ARROW_FADE_SECONDS);
+      }
+    }
+  }
 
   function startFire() {
     const options = houses.filter(house => house !== state.fireHouse);
@@ -92,10 +108,15 @@ export function createTutorial(houses, obstacles, random = Math.random) {
 
       switch (state.phase) {
         case 'pickup':
-          if (within(state.player, KIT, ARRIVAL_RADIUS)) state.phase = 'return';
+          if (within(state.player, KIT, ARRIVAL_RADIUS)) {
+            state.phase = 'return';
+            routeProgress = -state.player.x;
+            state.arrowOpacity.fill(1);
+          } else updateLessonArrows(seconds, 1);
           break;
         case 'return':
           if (within(state.player, START, ARRIVAL_RADIUS)) startFire();
+          else updateLessonArrows(seconds, -1);
           break;
         case 'fire':
           if (!spray || !canSpray(state)) break;

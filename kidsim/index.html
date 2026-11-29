@@ -11,13 +11,13 @@
     <main class="game" aria-label="Kidsim firefighter tutorial">
       <header class="hud">
         <section class="lesson">
-          <div class="guide-frame"><img class="guide" alt="" src="./assets/bunny-guide.png"></div>
+          <div class="guide-frame"><img class="guide" alt="" draggable="false" src="./assets/bunny-guide.png"></div>
           <div class="lesson-copy">
             <p class="game-name">Kidsim</p>
             <h1 id="instruction" aria-live="polite">Getting the truck ready…</h1>
           </div>
           <div class="lesson-art">
-            <img id="lesson-icon" alt="" src="./assets/hose-kit.png">
+            <img id="lesson-icon" alt="" draggable="false" src="./assets/hose-kit.png">
             <progress id="fire-progress" max="60" value="60" aria-label="Fire strength" hidden></progress>
           </div>
         </section>
@@ -44,7 +44,7 @@
         <section class="town" aria-label="Town">
           <div class="marker" id="station-label" aria-hidden="true" hidden>Fire station</div>
           <div class="marker destination" id="destination" aria-hidden="true" hidden>
-            <img id="destination-icon" alt="" src="./assets/hose-kit.png">
+            <img id="destination-icon" alt="" draggable="false" src="./assets/hose-kit.png">
             <span id="destination-label"></span>
           </div>
           <div class="load-error" id="load-error" hidden>
@@ -54,7 +54,7 @@
         </section>
         <div class="touch-rail spray-rail">
           <button class="spray-button" id="spray-button" type="button" hidden>
-            <img alt="" src="./assets/water.png">
+            <img alt="" draggable="false" src="./assets/water.png">
             Spray
           </button>
         </div>

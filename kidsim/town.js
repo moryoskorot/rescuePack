@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { firetruckNozzleWorld } from '../src/firetruck-nozzle.js';
-import { ARRIVAL_RADIUS, DIRECTIONS, FIRE_STRENGTH, HYDRANTS, KIT, ROAD_WIDTH, ROAD_X, ROAD_Z, SPRAY_RADIUS, START, STATION } from './simulation.js';
+import { ARRIVAL_RADIUS, DIRECTIONS, FIRE_STRENGTH, HYDRANTS, KIT, LESSON_ARROW_X, ROAD_WIDTH, ROAD_X, ROAD_Z, SPRAY_RADIUS, START, STATION } from './simulation.js';
 
 const GROUND = 0.11;
 const assets = import.meta.env.BASE_URL + 'assets/';
@@ -142,9 +142,10 @@ function addRouteChevrons(scene) {
   shape.lineTo(-0.05, 0);
   shape.closePath();
   const geometry = new THREE.ShapeGeometry(shape);
-  const material = new THREE.MeshBasicMaterial({ color: 0xffe185 });
-  for (const x of [-29, -19, -8, 8, 19, 31]) {
-    const arrow = new THREE.Mesh(geometry, material);
+  for (const x of LESSON_ARROW_X) {
+    const arrow = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+      color: 0xffe185, transparent: true, depthWrite: false,
+    }));
     arrow.position.set(x, GROUND + 0.045, -1.55);
     arrow.rotation.order = 'YXZ';
     arrow.rotation.x = -Math.PI / 2;
@@ -300,7 +301,13 @@ export async function createTown(host, houses, fireImage) {
     kit.visible = pickup;
     kit.position.y = 0.91 + Math.sin(motionTime * 3) * 0.13;
     route.visible = pickup || returning;
-    for (const arrow of route.children) arrow.rotation.y = returning ? Math.PI : 0;
+    if (route.visible) {
+      for (const [i, arrow] of route.children.entries()) {
+        arrow.rotation.y = returning ? Math.PI : 0;
+        arrow.material.opacity = state.arrowOpacity[i];
+        arrow.visible = arrow.material.opacity > 0;
+      }
+    }
     lessonRing.visible = pickup || returning;
     const goal = pickup ? KIT : START;
     lessonRing.position.x = goal.x;

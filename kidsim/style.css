@@ -27,7 +27,10 @@ body {
     max(var(--gap), env(safe-area-inset-right))
     max(var(--gap), env(safe-area-inset-bottom))
     max(var(--gap), env(safe-area-inset-left));
+  -webkit-touch-callout: none;
 }
+
+.game img { pointer-events: none; }
 
 .hud {
   display: flex;
