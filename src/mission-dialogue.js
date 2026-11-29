@@ -1,9 +1,9 @@
 const firstReplies = {
-  fire: "Hang tight! I'll put it out!",
-  fix: "Hang tight! I'll fix it!",
+  fire: "I’m on my way.",
+  fix: "I’ll meet you at the marker.",
   rescue: "I'm on my way!",
   collect: "I'll find them and bring them back!",
-  delivery: "I'll take it to Ganton!",
+  delivery: "I’ll take it to Ganton.",
   race: "Ready! Let's go!",
 };
 
@@ -19,8 +19,7 @@ export function dialogueBeats(mission, phase) {
   if (phase === 'start') {
     return callerLines.slice(0, 1).map(line => ({
       ...line,
-      reply: mission.character_id === 'panda' && mission.type === 'fire'
-        ? "I'm on my way!" : firstReplies[mission.type] ?? "I'm on my way!",
+      reply: line.reply ?? firstReplies[mission.type] ?? 'I’m on my way.',
     }));
   }
 

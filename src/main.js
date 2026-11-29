@@ -27,7 +27,7 @@ import { loadWaterTuning } from './water-tuning-config.js';
 import { edgeMarkerLayout } from './fire-markers.js';
 import { interpolateVehiclePose } from './render-pose.js';
 import { createGroundMarkers } from './ground-markers.js';
-import { PLAYABLE_MISSIONS, GANTON_DELIVERY_MISSION, FIRE_MISSIONS, RETIRED_FIRE_MISSIONS, MULTI_FIRE_MISSIONS, CITYWIDE_FIRE_MISSION, materializeFireMission, createMissionProgress } from './missions.js';
+import { PLAYABLE_MISSIONS, GANTON_DELIVERY_MISSION, FIRE_MISSIONS, RETIRED_FIRE_MISSIONS, RETIRED_DOUBLE_FIRE_MISSIONS, NAMED_FIRE_FOLLOWUPS, MULTI_FIRE_MISSIONS, CITYWIDE_FIRE_MISSION, materializeFireMission, createMissionProgress } from './missions.js';
 import { createMissionDeck } from './mission-deck.js';
 import { FIRE_XP, firefighterRank } from './firefighter-ranks.js';
 import { dialogueBeats } from './mission-dialogue.js';
@@ -761,15 +761,19 @@ const namedFireMissions = PLAYABLE_MISSIONS.filter(mission =>
   mission.type === 'fire' && mission.character_id !== playingCharacterId,
 );
 const fireDeck = createMissionDeck(
-  [...namedFireMissions, ...FIRE_MISSIONS, ...MULTI_FIRE_MISSIONS, CITYWIDE_FIRE_MISSION],
-  globalThis.localStorage, Math.random, 'rescue-pack-fire-mission-progress-v1', RETIRED_FIRE_MISSIONS,
+  [...namedFireMissions, ...NAMED_FIRE_FOLLOWUPS, ...FIRE_MISSIONS, ...MULTI_FIRE_MISSIONS, CITYWIDE_FIRE_MISSION],
+  globalThis.localStorage, Math.random, 'rescue-pack-fire-mission-progress-v1',
+  [...RETIRED_FIRE_MISSIONS, ...RETIRED_DOUBLE_FIRE_MISSIONS],
 );
 let activeMission = null, activeDeck = null, missionProgress = null, selectedMission = null, selectedDeck = null, activeFireSiteIds = new Set(), panelOpen = false, mapOpen = false;
 let pendingVictoryMission = null;
 let offeredFireMission = null;
 let fireXpAtMissionStart = 0;
 const fireUnlockMessages = new Map([
-  [4, 'The red phone now has one- and two-fire neighborhood calls.'],
+  [4, 'The red phone now has one- and two-fire calls.'],
+  [5, 'Beaver has an assignment on the red phone.'],
+  [6, 'Crow has two reports for you on the red phone.'],
+  [7, 'Chief Panda has an assignment on the red phone.'],
   [8, 'The red phone now has three-fire neighborhood calls.'],
   [9, 'The citywide fire call is now available.'],
 ]);
@@ -833,7 +837,7 @@ function makeDialogue(mission, line, onReply, bunnyTurn = false, phase = 'start'
   reply.replaceChildren(replyName, replyText);
   scene.append(reply);
   if (onSkip) {
-    const skip = missionButton("I'm sorry, I can't right now", onSkip, 'dialogue-skip');
+    const skip = missionButton('I’ll take this later', onSkip, 'dialogue-skip');
     skip.setAttribute('aria-label', 'Skip mission for now');
     skip.title = 'Skip for now';
     scene.append(skip);
@@ -1012,7 +1016,10 @@ function showMissionResult(mission, success) {
     missionContent.replaceChildren();
     const message = document.createElement('p'); message.className = 'mission-objective';
     const completed = helpDeck.completedCount + fireDeck.completedCount;
-    message.textContent = success ? `★ ${completed}/${helpDeck.total + fireDeck.total} missions complete` : 'This call is saved on its phone.';
+    const retiredStars = fireDeck.retiredCompletedCount;
+    const previousStars = retiredStars ? ` · ${retiredStars} stars from earlier calls` : '';
+    message.textContent = success ? `★ ${completed}/${helpDeck.total + fireDeck.total} missions complete${previousStars}`
+      : 'Pick up the same phone when you’re ready to restart this call.';
     missionContent.append(message, missionButton('Back to the city', closePanel));
   });
   missionContent.append(missionButton('Back to the city', closePanel, 'mission-secondary'));

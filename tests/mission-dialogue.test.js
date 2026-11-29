@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import library from '../docs/rescue-pack-missions.json' with { type: 'json' };
 import { dialogueBeats } from '../src/mission-dialogue.js';
+import { NAMED_FIRE_FOLLOWUPS, GANTON_DELIVERY_MISSION, CITYWIDE_FIRE_MISSION } from '../src/missions.js';
+
+const authoredCalls = [...library.missions, ...NAMED_FIRE_FOLLOWUPS, GANTON_DELIVERY_MISSION, CITYWIDE_FIRE_MISSION];
 
 test('every mission dialogue sprite points to an existing image', () => {
-  for (const mission of library.missions) {
+  for (const mission of authoredCalls) {
     for (const phase of ['start', 'success', 'failure']) {
       for (const line of mission.dialogue[phase]) {
         const sprites = [line.sprite, ...Object.values(line.sprite_by_playable_character_id ?? {})];
@@ -18,7 +21,7 @@ test('every mission dialogue sprite points to an existing image', () => {
 });
 
 test('every mission has portrait dialogue with a Bunny reply in each phase', () => {
-  for (const mission of library.missions) {
+  for (const mission of authoredCalls) {
     for (const phase of ['start', 'success', 'failure']) {
       const beats = dialogueBeats(mission, phase);
       assert.ok(beats.length > 0, `${mission.id} ${phase} is empty`);
@@ -32,7 +35,7 @@ test('every mission has portrait dialogue with a Bunny reply in each phase', () 
 });
 
 test('start calls end with Bunny accepting the job, before any thank-you', () => {
-  for (const mission of library.missions) {
+  for (const mission of authoredCalls) {
     assert.equal(mission.dialogue.start.length, 1, `${mission.id} has extra start lines`);
     const beats = dialogueBeats(mission, 'start');
     assert.equal(beats.length, 1, `${mission.id} has extra start beats`);
@@ -41,5 +44,5 @@ test('start calls end with Bunny accepting the job, before any thank-you', () =>
   const mission = library.missions.find(item => item.id === 'hawk_01');
   const beats = dialogueBeats(mission, 'start');
   assert.equal(beats[0].speaker, 'Hawk');
-  assert.match(beats[0].reply, /hang tight/i);
+  assert.equal(beats[0].reply, 'I’ll take the service lane.');
 });

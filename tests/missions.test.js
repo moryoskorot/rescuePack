@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CITYWIDE_FIRE_MISSION, FIRE_MISSIONS, GANTON_DELIVERY_MISSION, MULTI_FIRE_MISSIONS, PLAYABLE_MISSIONS, RETIRED_FIRE_MISSIONS, createMissionProgress, materializeFireMission, validateMissionPoints } from '../src/missions.js';
+import { CITYWIDE_FIRE_MISSION, FIRE_MISSIONS, GANTON_DELIVERY_MISSION, MULTI_FIRE_MISSIONS, NAMED_FIRE_FOLLOWUPS, PLAYABLE_MISSIONS, RETIRED_DOUBLE_FIRE_MISSIONS, RETIRED_FIRE_MISSIONS, createMissionProgress, materializeFireMission, validateMissionPoints } from '../src/missions.js';
 import { NEW_DISTRICTS, districtAt } from '../src/districts.js';
 import { BUILDING_SITES, CROWDIE_HOUSE_GROUPS, CROWDIECITY_TOWERS, GANTON_HOMES, GANTON_TURN_HOMES, GANTON_WEST_EDGE_HOMES, NEIGHBORHOOD_PARKS, ORCHARD_GROVE_HOMES, SKYLINE_H_TOWERS } from '../src/city-plan.js';
 import { isRoad } from '../src/world-layout.js';
@@ -18,17 +18,33 @@ test('Chief Panda has four random single-fire calls and retains the retired IDs 
   }
 });
 
-test('Chief Panda has four multiple-fire calls in each new district', () => {
-  assert.equal(MULTI_FIRE_MISSIONS.length, 7 + NEW_DISTRICTS.length * 4);
-  for (const mission of MULTI_FIRE_MISSIONS) {
-    assert.equal(mission.character_id, 'panda');
-    assert.match(mission.dialogue.start[0].text, /^Multiple fires started in the /);
-    assert.ok(mission.fireCount >= 2 && mission.fireCount <= 3);
-    assert.ok(mission.fireCandidates.length >= mission.fireCount);
-    assert.equal(validateMissionPoints(mission), true, mission.id);
+test('the district pool retains all triples and retires the planned twelve doubles', () => {
+  const replacedDistricts = ['Cedar Park', 'Brickworks', 'Crowdiecity', 'Skyline Court'];
+  const retiredIds = NEW_DISTRICTS.flatMap(({ name }) => {
+    const prefix = `chief-multiple-fires-${name.toLowerCase().replaceAll(' ', '-')}`;
+    return replacedDistricts.includes(name) ? [`${prefix}-1`, `${prefix}-3`] : [`${prefix}-3`];
+  });
+  assert.deepEqual(RETIRED_DOUBLE_FIRE_MISSIONS.map(call => call.id).sort(), retiredIds.sort());
+  assert.equal(MULTI_FIRE_MISSIONS.filter(call => call.fireCount === 2).length, 11);
+  assert.equal(MULTI_FIRE_MISSIONS.filter(call => call.fireCount === 3).length, 16);
+  for (const call of [...MULTI_FIRE_MISSIONS, ...RETIRED_DOUBLE_FIRE_MISSIONS]) {
+    assert.equal(call.character_id, 'panda');
+    assert.equal(call.minimumFireRank, call.fireCount === 2 ? 4 : 8);
+    assert.equal(validateMissionPoints(call), true, call.id);
   }
-  for (const district of NEW_DISTRICTS) {
-    assert.equal(MULTI_FIRE_MISSIONS.filter(mission => mission.district === district.name).length, 4);
+});
+
+test('every named fire caller gets one follow-up with two fixed world landmarks', () => {
+  const originals = PLAYABLE_MISSIONS.filter(mission => mission.type === 'fire' && mission.character_id !== 'bunny');
+  assert.deepEqual(NAMED_FIRE_FOLLOWUPS.map(call => call.character_id).sort(), originals.map(call => call.character_id).sort());
+  assert.deepEqual(NAMED_FIRE_FOLLOWUPS.filter(call => call.featured).map(call => [call.character_id, call.minimumFireRank]), [
+    ['beaver', 5], ['crow', 6], ['panda', 7],
+  ]);
+  for (const call of NAMED_FIRE_FOLLOWUPS) {
+    assert.equal(call.fireSites.length, 2);
+    assert.equal(validateMissionPoints(call), true, call.id);
+    assert.equal(materializeFireMission(call), call);
+    for (const site of call.fireSites) assert.ok(originals.some(original => original.fireSite === site));
   }
 });
 
@@ -84,7 +100,9 @@ test('fire calls select fresh unique buildings from their district rosters', () 
   assert.equal(new Set(multi.fireSites.map(site => site.worldBuildingId)).size, multi.fireCount);
   assert.equal(validateMissionPoints(multi), true);
   const citywide = materializeFireMission(CITYWIDE_FIRE_MISSION, random);
-  assert.equal(citywide.title, 'FIRE FIRE FIRE FIRE AAHHHH!');
+  assert.equal(citywide.title, 'Citywide Response');
+  assert.equal(citywide.id, 'chief-fire-fire-fire-fire-aahhh');
+  assert.equal(citywide.dialogue.start[0].text, 'We have ten active fires across the city. The map shows every site. Start with the closest one.');
   assert.equal(citywide.fireSites.length, 10);
   assert.equal(new Set(citywide.fireSites.map(site => site.worldBuildingId)).size, 10);
   assert.equal(validateMissionPoints(citywide), true);

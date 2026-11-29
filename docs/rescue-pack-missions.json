@@ -325,32 +325,29 @@
     {
       "id": "hawk_01",
       "character_id": "hawk",
-      "title": "Clinic Kitchen Smoke",
+      "title": "Clinic Kitchen Fire",
       "type": "fire",
       "destination_id": "neighborhood_clinic",
       "destination_label": "Neighborhood Clinic",
-      "objective": "Extinguish 2 small kitchen fire spots",
+      "objective": "Put out the fire at the Neighborhood Clinic",
       "dialogue": {
         "start": [
           {
             "speaker": "Hawk",
-            "text": "A toaster is smoking in the clinic kitchen!",
-            "sprite": "visuals/processed/HAWK_ALT_2_run.png"
+            "text": "There’s a fire in the clinic kitchen. I’ve moved the patients to the front entrance. The service lane is clear.",
+            "sprite": "visuals/processed/HAWK_ALT_2_run.png",
+            "reply": "I’ll take the service lane."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Hawk",
-            "text": "Everyone can have a safe snack now. Thank you!",
+            "text": "Kitchen’s clear. I’ll keep the patients out until the air is clean.",
             "sprite": "visuals/processed/HAWK_ALT_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the lane open for you.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -358,17 +355,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Hawk",
-            "text": "The panda chief arrived and made the kitchen safe.",
+            "text": "The patients are clear. Call me on the red phone when you’re ready to return.",
             "sprite": "visuals/processed/HAWK_ALT_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -465,28 +458,25 @@
       "type": "collect",
       "destination_id": "clinic_and_market_streets",
       "destination_label": "Orchard Grove Clinic",
-      "objective": "Collect 6 sealed supply packs and return to clinic",
+      "objective": "Collect 6 sealed supply packs and bring them to Orchard Grove Clinic",
       "dialogue": {
         "start": [
           {
             "speaker": "Hawk",
-            "text": "My bandages and medicine bags are ready for pickup.",
-            "sprite": "visuals/processed/HAWK_ALT_1_idle.png"
+            "text": "Six sealed supply packs came loose near the clinic. Pick them up and bring them back to Orchard Grove Clinic.",
+            "sprite": "visuals/processed/HAWK_ALT_1_idle.png",
+            "reply": "I’ll collect all six and bring them back."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Hawk",
-            "text": "Everything is sorted. Excellent teamwork!",
+            "text": "All six are accounted for. We can restock the treatment room.",
             "sprite": "visuals/processed/HAWK_ALT_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the entrance clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "hawk": "visuals/processed/HAWK_ALT_1_idle.png"
@@ -495,16 +485,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Pigeon delivered the remaining supply packs safely to the clinic."
+            "speaker": "Hawk",
+            "text": "I’ll leave room for the delivery. Call on the blue phone when you’re ready.",
+            "sprite": "visuals/processed/HAWK_ALT_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "hawk": "visuals/processed/HAWK_ALT_1_idle.png"
@@ -542,32 +529,29 @@
     {
       "id": "beaver_01",
       "character_id": "beaver",
-      "title": "Workshop Sparks",
+      "title": "Canal Workshop Fire",
       "type": "fire",
       "destination_id": "canal_workshop",
       "destination_label": "Canal Workshop",
-      "objective": "Extinguish 3 workshop fire spots",
+      "objective": "Put out the fire at the Canal Workshop",
       "dialogue": {
         "start": [
           {
             "speaker": "Beaver",
-            "text": "My workshop light sparked and a box caught fire!",
-            "sprite": "visuals/processed/BEAVER_5_distressed.png"
+            "text": "A light failed over my workbench and the packing boxes caught. I’ve cleared the lane beside the workshop.",
+            "sprite": "visuals/processed/BEAVER_5_distressed.png",
+            "reply": "I’ll come down the workshop lane."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Beaver",
-            "text": "Nice work! I will fix that light safely.",
+            "text": "That stopped it at the workbench. I can check the rest of the shop now.",
             "sprite": "visuals/processed/BEAVER_3_build.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave you room to work.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -575,17 +559,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Beaver",
-            "text": "The panda chief put out the fire and Beaver repaired the light.",
+            "text": "I’ll keep the workshop closed. Pick up the red phone when you’re ready to come back.",
             "sprite": "visuals/processed/BEAVER_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -610,32 +590,29 @@
     {
       "id": "beaver_02",
       "character_id": "beaver",
-      "title": "The Stuck Canal Gate",
+      "title": "Canal Gate Repair",
       "type": "fix",
       "destination_id": "canal_bridge",
       "destination_label": "Canal Bridge",
-      "objective": "Reach the canal gate and trigger the repair",
+      "objective": "Stop at the canal bridge to repair the gate",
       "dialogue": {
         "start": [
           {
             "speaker": "Beaver",
-            "text": "The canal gate is jammed. Boats cannot pass!",
-            "sprite": "visuals/processed/BEAVER_4_annoyed.png"
+            "text": "The canal gate is stuck halfway open. I’ve closed the crossing. Bring the truck to the bridge so we can get it moving.",
+            "sprite": "visuals/processed/BEAVER_4_annoyed.png",
+            "reply": "I’ll stop at the bridge marker."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Beaver",
-            "text": "Click, clunk, perfect! The boats can go!",
+            "text": "It moves cleanly through its full swing. I can reopen the crossing.",
             "sprite": "visuals/processed/BEAVER_3_build.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll move the truck out of the way.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "beaver": "visuals/processed/BEAVER_1_idle.png"
@@ -644,17 +621,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Beaver",
-            "text": "Kangaroo brought the right tools and opened the gate.",
+            "text": "I’ll keep the crossing closed. Call again on the blue phone when you’re ready.",
             "sprite": "visuals/processed/BEAVER_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -678,32 +651,29 @@
     {
       "id": "beaver_03",
       "character_id": "beaver",
-      "title": "Lost Gears",
+      "title": "The Missing Gears",
       "type": "collect",
       "destination_id": "workshop_district",
       "destination_label": "Workshop District",
-      "objective": "Collect 7 gears and return to workshop",
+      "objective": "Collect 7 gears and return to the Workshop District marker",
       "dialogue": {
         "start": [
           {
             "speaker": "Beaver",
-            "text": "My little gears rolled all over the workshop path!",
-            "sprite": "visuals/processed/BEAVER_4_annoyed.png"
+            "text": "A crate split beside the workshop and seven gears rolled out. Bring them to the workshop marker so I can finish the drive assembly.",
+            "sprite": "visuals/processed/BEAVER_4_annoyed.png",
+            "reply": "I’ll check the ground around the workshop."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Beaver",
-            "text": "Seven gears! That is one happy machine.",
+            "text": "That’s all seven. I can finish the assembly now.",
             "sprite": "visuals/processed/BEAVER_3_build.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll clear the workshop entrance.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "beaver": "visuals/processed/BEAVER_1_idle.png"
@@ -712,16 +682,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Kangaroo found the last gears and brought them back to the workshop."
+            "speaker": "Beaver",
+            "text": "I’ll keep the crate here. Pick up the blue phone when you can finish the run.",
+            "sprite": "visuals/processed/BEAVER_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "beaver": "visuals/processed/BEAVER_1_idle.png"
@@ -759,32 +726,29 @@
     {
       "id": "pig_01",
       "character_id": "pig",
-      "title": "The Shed Is Smoking!",
+      "title": "Fire at Sunny Farm",
       "type": "fire",
       "destination_id": "sunny_farm",
       "destination_label": "Sunny Farm",
-      "objective": "Extinguish 4 shed fire spots",
+      "objective": "Put out the fire at Sunny Farm",
       "dialogue": {
         "start": [
           {
             "speaker": "Pig",
-            "text": "My shed is on fire! My carrots are next door!",
-            "sprite": "visuals/processed/PIG_5_distressed.png"
+            "text": "The storage shed is on fire. The animals are in the far paddock and I’ve unlatched the farm gate.",
+            "sprite": "visuals/processed/PIG_5_distressed.png",
+            "reply": "I’ll come through the farm gate."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Pig",
-            "text": "Oink-tastic! The carrots are safe!",
+            "text": "The fire stayed in the shed. I can bring the animals back once the yard is clear.",
             "sprite": "visuals/processed/PIG_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "Good. I’ll keep the gate clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -792,17 +756,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Pig",
-            "text": "Panda and Bunny put out the flames. The carrots are safe.",
+            "text": "I’ll keep the animals in the paddock. Call on the red phone when you’re ready.",
             "sprite": "visuals/processed/PIG_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -893,32 +853,29 @@
     {
       "id": "pig_03",
       "character_id": "pig",
-      "title": "Runaway Carrots",
+      "title": "Farm Stand Delivery",
       "type": "collect",
       "destination_id": "farm_fields",
       "destination_label": "Farm Fields",
-      "objective": "Collect 8 carrots and return to the farm stand",
+      "objective": "Collect 8 carrots and return to the Farm Fields marker",
       "dialogue": {
         "start": [
           {
             "speaker": "Pig",
-            "text": "The cart tipped and my carrots bounced everywhere!",
-            "sprite": "visuals/processed/PIG_4_annoyed.png"
+            "text": "A basket tipped on the way to the farm stand. Eight carrots are still out in the fields. Bring them back before I close up.",
+            "sprite": "visuals/processed/PIG_4_annoyed.png",
+            "reply": "I’ll gather all eight and meet you at the marker."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Pig",
-            "text": "A full basket! Have a carrot sticker!",
+            "text": "That’s the whole basket. I can open the stand on time.",
             "sprite": "visuals/processed/PIG_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the lane clear for customers.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -926,16 +883,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Beaver helped gather the last carrots before anyone stepped on them."
+            "speaker": "Pig",
+            "text": "The stand can wait. Call on the blue phone when you’re ready.",
+            "sprite": "visuals/processed/PIG_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -971,32 +925,29 @@
     {
       "id": "sheep_01",
       "character_id": "sheep",
-      "title": "Smoke in the Library",
+      "title": "Fire at the Library",
       "type": "fire",
       "destination_id": "town_library",
       "destination_label": "Town Library",
-      "objective": "Extinguish 3 library fire spots",
+      "objective": "Put out the fire at the Town Library",
       "dialogue": {
         "start": [
           {
             "speaker": "Sheep",
-            "text": "Oh dear! A little fire started near the reading room!",
-            "sprite": "visuals/processed/SHEEP_5_distressed.png"
+            "text": "A fire’s burning beside the reading room. I’ve taken everyone out. The lane along the library is clear.",
+            "sprite": "visuals/processed/SHEEP_5_distressed.png",
+            "reply": "I’ll come along the library lane."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Sheep",
-            "text": "Shhh... and hooray! Our stories are safe.",
+            "text": "The fire never reached the stacks. I’ll let the readers know when we can reopen.",
             "sprite": "visuals/processed/SHEEP_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the entrance clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1004,17 +955,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Sheep",
-            "text": "Panda protected the books and put out the fire.",
+            "text": "The library is closed for now. Call again on the red phone when you can return.",
             "sprite": "visuals/processed/SHEEP_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -1043,28 +990,25 @@
       "type": "fix",
       "destination_id": "town_library",
       "destination_label": "Town Library",
-      "objective": "Reach the library and free the door",
+      "objective": "Stop at the library to free the door",
       "dialogue": {
         "start": [
           {
             "speaker": "Sheep",
-            "text": "The front door is stuck and story time starts soon!",
-            "sprite": "visuals/processed/SHEEP_4_annoyed.png"
+            "text": "The library door won’t open. Readers are waiting on the steps. Bring the truck to the library marker.",
+            "sprite": "visuals/processed/SHEEP_4_annoyed.png",
+            "reply": "I’ll meet you at the library."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Sheep",
-            "text": "Right on time for chapter one!",
+            "text": "The door opens again. I’ll let the readers in.",
             "sprite": "visuals/processed/SHEEP_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll clear the entrance.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1072,17 +1016,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Sheep",
-            "text": "Beaver fixed the hinge just before story time.",
+            "text": "I’ll let readers know there’s a delay. Call on the blue phone when you’re ready.",
             "sprite": "visuals/processed/SHEEP_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -1109,28 +1049,25 @@
       "type": "collect",
       "destination_id": "library_neighborhood",
       "destination_label": "Library Neighborhood",
-      "objective": "Collect 6 books and return to the library",
+      "objective": "Collect 6 books and bring them to the Library Neighborhood marker",
       "dialogue": {
         "start": [
           {
             "speaker": "Sheep",
-            "text": "Some favorite books are waiting at return boxes around town.",
-            "sprite": "visuals/processed/SHEEP_4_annoyed.png"
+            "text": "Six library books have turned up around the neighborhood. Bring them to the return marker so I can check them in.",
+            "sprite": "visuals/processed/SHEEP_4_annoyed.png",
+            "reply": "I’ll follow the markers and bring all six back."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Sheep",
-            "text": "All back on the shelf. What a lovely ending!",
+            "text": "Six books returned. I know who’s waiting for the first one.",
             "sprite": "visuals/processed/SHEEP_3_shelve.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I hope they enjoy it.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1138,16 +1075,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Panda returned the remaining favorites to the library shelf."
+            "speaker": "Sheep",
+            "text": "I’ll keep the return desk open. Call on the blue phone when you can finish.",
+            "sprite": "visuals/processed/SHEEP_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1183,32 +1117,29 @@
     {
       "id": "horse_01",
       "character_id": "horse",
-      "title": "Gym Storage Smoke",
+      "title": "Gym Storage Fire",
       "type": "fire",
       "destination_id": "sports_center",
       "destination_label": "Sports Center",
-      "objective": "Extinguish 3 gym fire spots",
+      "objective": "Put out the fire at the Sports Center",
       "dialogue": {
         "start": [
           {
             "speaker": "Horse",
-            "text": "The gym storage room is smoky! Our ribbons are inside!",
-            "sprite": "visuals/processed/HORSE_5_distressed.png"
+            "text": "There’s a fire in the gym storeroom. I’ve moved the team out to the field and cleared the equipment entrance.",
+            "sprite": "visuals/processed/HORSE_5_distressed.png",
+            "reply": "I’ll use the equipment entrance."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Horse",
-            "text": "You saved the show! Victory pose!",
+            "text": "The storeroom fire is out. We’ll finish practice on the field today.",
             "sprite": "visuals/processed/HORSE_3_balance.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll keep the doors clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1216,17 +1147,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Horse",
-            "text": "Panda handled the fire and the ribbons were rescued.",
+            "text": "We’ll stay outside. Pick up the red phone when you’re ready to return.",
             "sprite": "visuals/processed/HORSE_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -1251,32 +1178,29 @@
     {
       "id": "horse_02",
       "character_id": "horse",
-      "title": "The Jammed Gym Doors",
+      "title": "Gym Door Repair",
       "type": "fix",
       "destination_id": "sports_center",
       "destination_label": "Sports Center",
-      "objective": "Reach the gym doors and open them",
+      "objective": "Stop at the Sports Center to open the gym doors",
       "dialogue": {
         "start": [
           {
             "speaker": "Horse",
-            "text": "The gym doors are jammed! I worked so hard for the contest!",
-            "sprite": "visuals/processed/HORSE_4_annoyed.png"
+            "text": "The gym doors jammed before practice. The team is waiting at the Sports Center. Bring the truck to the entrance.",
+            "sprite": "visuals/processed/HORSE_4_annoyed.png",
+            "reply": "I’ll stop at the entrance marker."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Horse",
-            "text": "Ta-da! I made it! Watch my big finish!",
+            "text": "The doors slide again. We can start practice.",
             "sprite": "visuals/processed/HORSE_2_vault.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll clear the entrance for the team.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png",
               "beaver": "visuals/processed/BEAVER_1_idle.png"
@@ -1285,17 +1209,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Horse",
-            "text": "Kangaroo opened the side entrance. The contest went on!",
+            "text": "We’ll warm up outside. Pick up the blue phone when you’re ready.",
             "sprite": "visuals/processed/HORSE_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -1319,32 +1239,29 @@
     {
       "id": "horse_03",
       "character_id": "horse",
-      "title": "Pom-Pom Parade",
+      "title": "Practice Kit",
       "type": "collect",
       "destination_id": "sports_park",
       "destination_label": "Sports Park",
-      "objective": "Collect 8 pom-poms and return to the gym",
+      "objective": "Collect 8 pom-poms and return to the Sports Park marker",
       "dialogue": {
         "start": [
           {
             "speaker": "Horse",
-            "text": "The wind scattered my colorful pom-poms!",
-            "sprite": "visuals/processed/HORSE_4_annoyed.png"
+            "text": "A bag split before practice. Eight pom-poms are scattered around the sports park. Bring them to the team’s marker.",
+            "sprite": "visuals/processed/HORSE_4_annoyed.png",
+            "reply": "I’ll look around the park and bring them back."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Horse",
-            "text": "Perfect! Now for a celebration dance!",
+            "text": "That’s the full set. The team can rehearse with it.",
             "sprite": "visuals/processed/HORSE_3_balance.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave you to practice.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1352,16 +1269,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Panda found the remaining pom-poms, and the parade can still begin!"
+            "speaker": "Horse",
+            "text": "We can start without them. Call on the blue phone when you can finish.",
+            "sprite": "visuals/processed/HORSE_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1397,32 +1311,29 @@
     {
       "id": "panda_01",
       "character_id": "panda",
-      "title": "Station Alarm",
+      "title": "Station Annex Alarm",
       "type": "fire",
       "destination_id": "fire_station_annex",
       "destination_label": "Fire Station Annex",
-      "objective": "Extinguish 4 fire spots in the annex",
+      "objective": "Put out the fire at the Fire Station Annex",
       "dialogue": {
         "start": [
           {
             "speaker": "Panda",
-            "text": "Team, a training-room fire needs attention!",
-            "sprite": "visuals/processed/PANDA_5_distressed.png"
+            "text": "The annex training room is on fire. The crew is accounted for. Approach from the annex driveway.",
+            "sprite": "visuals/processed/PANDA_5_distressed.png",
+            "reply": "I’ll take the annex driveway."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Panda",
-            "text": "Excellent work, team. Safety first!",
+            "text": "The annex fire is out. I’ll have the crew check the training room.",
             "sprite": "visuals/processed/PANDA_2_point.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll clear the driveway for them.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1430,17 +1341,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Panda",
-            "text": "Bunny and the crew finished the job together.",
+            "text": "The crew is clear of the annex. Take the red-phone call again when you’re ready.",
             "sprite": "visuals/processed/PANDA_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -1606,32 +1513,29 @@
     {
       "id": "pigeon_01",
       "character_id": "pigeon",
-      "title": "Mail Depot Smoke",
+      "title": "Post Office Depot Fire",
       "type": "fire",
       "destination_id": "post_office_depot",
       "destination_label": "Post Office Depot",
-      "objective": "Extinguish 3 depot fire spots",
+      "objective": "Put out the fire at the Post Office Depot",
       "dialogue": {
         "start": [
           {
             "speaker": "Pigeon",
-            "text": "Squawk! There is smoke near the parcel shelf!",
-            "sprite": "visuals/processed/PIGEON_5_distressed.png"
+            "text": "A parcel shelf caught fire in the depot. I’ve stopped the loading crew at the gate. The loading lane is yours.",
+            "sprite": "visuals/processed/PIGEON_5_distressed.png",
+            "reply": "I’ll come in through the loading lane."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Pigeon",
-            "text": "Special delivery: one safe post office!",
+            "text": "The fire stayed on one shelf. The rest of the route can still go out.",
             "sprite": "visuals/processed/PIGEON_2_deliver.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll move the truck before loading starts.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1639,17 +1543,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Pigeon",
-            "text": "Panda kept the depot safe and finished the job.",
+            "text": "The depot is closed. Pick up the red phone when you can return.",
             "sprite": "visuals/processed/PIGEON_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -1740,32 +1640,29 @@
     {
       "id": "pigeon_03",
       "character_id": "pigeon",
-      "title": "Scattered Letters",
+      "title": "The Missing Letters",
       "type": "collect",
       "destination_id": "market_and_post_office",
       "destination_label": "Brickworks Post Office",
-      "objective": "Collect 7 letters and return to the post office",
+      "objective": "Collect 7 letters and bring them to Brickworks Post Office",
       "dialogue": {
         "start": [
           {
             "speaker": "Pigeon",
-            "text": "Whoosh! The wind took my letters for a ride!",
-            "sprite": "visuals/processed/PIGEON_4_annoyed.png"
+            "text": "A mail tray tipped on the way into Brickworks. Seven letters are out on the route. Bring them to the post office for sorting.",
+            "sprite": "visuals/processed/PIGEON_4_annoyed.png",
+            "reply": "I’ll bring all seven to Brickworks."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Pigeon",
-            "text": "Every letter is back! You are first class!",
+            "text": "Seven letters scanned. They’ll make the afternoon round.",
             "sprite": "visuals/processed/PIGEON_2_deliver.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the loading lane clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1773,16 +1670,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Panda collected the last letters and delivered them to the post office."
+            "speaker": "Pigeon",
+            "text": "I’ll hold the tray at Brickworks. Call again on the blue phone when you’re ready.",
+            "sprite": "visuals/processed/PIGEON_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1818,32 +1712,29 @@
     {
       "id": "koala_01",
       "character_id": "koala",
-      "title": "Cafeteria Smoke",
+      "title": "Cafeteria Fire",
       "type": "fire",
       "destination_id": "primary_school_cafeteria",
       "destination_label": "Primary School Cafeteria",
-      "objective": "Extinguish 2 cafeteria fire spots",
+      "objective": "Put out the fire at the Primary School Cafeteria",
       "dialogue": {
         "start": [
           {
             "speaker": "Koala",
-            "text": "The cafeteria toaster made a smoky mess!",
-            "sprite": "visuals/processed/KOALA_5_distressed.png"
+            "text": "The cafeteria toaster started a fire. I’ve sent the lunch crew outside and cleared the delivery entrance.",
+            "sprite": "visuals/processed/KOALA_5_distressed.png",
+            "reply": "I’ll use the delivery entrance."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Koala",
-            "text": "All clear! And the floor is still clean!",
+            "text": "The kitchen fire is out. We’ll serve lunch outside while the room airs out.",
             "sprite": "visuals/processed/KOALA_3_push_cart.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the delivery entrance open.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1851,17 +1742,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Koala",
-            "text": "Panda cleared the smoke and checked the kitchen.",
+            "text": "The kitchen stays closed. Take the red-phone call again when you’re ready.",
             "sprite": "visuals/processed/KOALA_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -1890,28 +1777,25 @@
       "type": "fix",
       "destination_id": "primary_school",
       "destination_label": "Primary School",
-      "objective": "Reach the sink and trigger a repair",
+      "objective": "Stop at the Primary School to fix the sink",
       "dialogue": {
         "start": [
           {
             "speaker": "Koala",
-            "text": "Drip, drip! The school sink will not stop!",
-            "sprite": "visuals/processed/KOALA_4_annoyed.png"
+            "text": "A sink won’t stop leaking at the primary school. I’ve closed the room. Meet me at the school marker.",
+            "sprite": "visuals/processed/KOALA_4_annoyed.png",
+            "reply": "I’ll stop at the school marker."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Koala",
-            "text": "Dry floor, happy paws!",
+            "text": "The leak’s stopped. I can dry the floor and open the room again.",
             "sprite": "visuals/processed/KOALA_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the entrance clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1919,17 +1803,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Koala",
-            "text": "Beaver fixed the pipe while Koala mopped up.",
+            "text": "The room will stay closed. Pick up the blue phone when you can return.",
             "sprite": "visuals/processed/KOALA_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -1952,32 +1832,29 @@
     {
       "id": "koala_03",
       "character_id": "koala",
-      "title": "Lost Cleaning Tools",
+      "title": "School Tool Roundup",
       "type": "collect",
       "destination_id": "school_grounds",
       "destination_label": "School Grounds",
-      "objective": "Collect 6 tools and return to the janitor closet",
+      "objective": "Collect 6 tools and return them to the School Grounds marker",
       "dialogue": {
         "start": [
           {
             "speaker": "Koala",
-            "text": "My brushes and cloths rolled off the cleaning cart!",
-            "sprite": "visuals/processed/KOALA_4_annoyed.png"
+            "text": "Six tools from my cleaning cart are scattered around the school grounds. Bring them back to my marker before I lock up.",
+            "sprite": "visuals/processed/KOALA_4_annoyed.png",
+            "reply": "I’ll collect the tools and bring them back."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Koala",
-            "text": "Sparkly teamwork! Thank you!",
+            "text": "All six are back on the cart. I can finish closing up.",
             "sprite": "visuals/processed/KOALA_2_carry.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave you to it.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -1985,16 +1862,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Bear brought the missing tools back to Koala at school."
+            "speaker": "Koala",
+            "text": "I’ll keep the cart here. Call on the blue phone when you’re ready.",
+            "sprite": "visuals/processed/KOALA_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2030,32 +1904,29 @@
     {
       "id": "fox_01",
       "character_id": "fox",
-      "title": "Preschool Garden Smoke",
+      "title": "Preschool Garden Fire",
       "type": "fire",
       "destination_id": "preschool_garden",
       "destination_label": "Preschool Garden",
-      "objective": "Extinguish 3 garden fire spots",
+      "objective": "Put out the fire at the Preschool Garden",
       "dialogue": {
         "start": [
           {
             "speaker": "Fox",
-            "text": "Our little garden shed is smoking! Please help!",
-            "sprite": "visuals/processed/FOX_5_distressed.png"
+            "text": "The preschool garden shed has caught fire. The children are with their teachers out front. The garden side is clear.",
+            "sprite": "visuals/processed/FOX_5_distressed.png",
+            "reply": "I’ll approach from the garden side."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Fox",
-            "text": "Hooray! The flowers can grow safely!",
+            "text": "The shed fire is out. I’ll tell the children why the garden is closed today.",
             "sprite": "visuals/processed/FOX_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the entrance clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2063,17 +1934,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Fox",
-            "text": "Panda made the garden safe for playtime.",
+            "text": "We’ll stay out front. Call on the red phone when you’re ready to return.",
             "sprite": "visuals/processed/FOX_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -2164,32 +2031,29 @@
     {
       "id": "fox_03",
       "character_id": "fox",
-      "title": "Art Time Treasure Hunt",
+      "title": "Preschool Art Supplies",
       "type": "collect",
       "destination_id": "preschool_neighborhood",
       "destination_label": "Cedar Park Preschool",
-      "objective": "Collect 7 art packs and return to preschool",
+      "objective": "Collect 7 art packs and return to Cedar Park Preschool",
       "dialogue": {
         "start": [
           {
             "speaker": "Fox",
-            "text": "Our crayons and craft shapes are waiting at pickup spots!",
-            "sprite": "visuals/processed/FOX_4_annoyed.png"
+            "text": "Seven art packs were set down around Cedar Park. The class needs them for tomorrow. Bring them to the preschool marker.",
+            "sprite": "visuals/processed/FOX_4_annoyed.png",
+            "reply": "I’ll collect all seven for the class."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Fox",
-            "text": "Look! A rainbow of creativity!",
+            "text": "That’s a pack for every table. Tomorrow’s lesson can go ahead.",
             "sprite": "visuals/processed/FOX_3_organize.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave them with you.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2197,16 +2061,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Bear found the remaining art supplies for the preschool class."
+            "speaker": "Fox",
+            "text": "I’ll keep the classroom open. Call on the blue phone when you can finish.",
+            "sprite": "visuals/processed/FOX_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2242,32 +2103,29 @@
     {
       "id": "bear_01",
       "character_id": "bear",
-      "title": "Science Corner Smoke",
+      "title": "Science Display Fire",
       "type": "fire",
       "destination_id": "elementary_school",
       "destination_label": "Elementary School",
-      "objective": "Extinguish 3 science-corner fire spots",
+      "objective": "Put out the fire at the Elementary School",
       "dialogue": {
         "start": [
           {
             "speaker": "Bear",
-            "text": "A science display overheated. There is a little fire!",
-            "sprite": "visuals/processed/BEAR_5_distressed.png"
+            "text": "The science display caught fire during setup. My class is outside and the school entrance is clear.",
+            "sprite": "visuals/processed/BEAR_5_distressed.png",
+            "reply": "I’ll come to the school entrance."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Bear",
-            "text": "Class, today we learned about teamwork!",
+            "text": "The fire is out. I’ll move tomorrow’s lesson outside and leave the display alone.",
             "sprite": "visuals/processed/BEAR_3_teach.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll clear the entrance for you.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2275,17 +2133,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Bear",
-            "text": "Panda handled the fire and the class moved to safety.",
+            "text": "My class is staying outside. Pick up the red phone when you can return.",
             "sprite": "visuals/processed/BEAR_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -2310,32 +2164,29 @@
     {
       "id": "bear_02",
       "character_id": "bear",
-      "title": "The Broken School Bell",
+      "title": "The School Bell",
       "type": "fix",
       "destination_id": "elementary_school",
       "destination_label": "Elementary School",
-      "objective": "Reach the bell controls and trigger a repair",
+      "objective": "Stop at the Elementary School to repair the bell controls",
       "dialogue": {
         "start": [
           {
             "speaker": "Bear",
-            "text": "Our bell is broken and nobody knows when recess starts!",
-            "sprite": "visuals/processed/BEAR_4_annoyed.png"
+            "text": "The school bell has stopped working. I’m sending someone to each classroom for now. Bring the truck to the bell controls marker.",
+            "sprite": "visuals/processed/BEAR_4_annoyed.png",
+            "reply": "I’ll head to the school."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Bear",
-            "text": "Ding-ding! Recess is back on schedule!",
+            "text": "The bell works again. I can send everyone back to class on time.",
             "sprite": "visuals/processed/BEAR_3_teach.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll move the truck before the halls fill up.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2343,17 +2194,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Bear",
-            "text": "Beaver repaired the bell before the next lesson.",
+            "text": "We’ll keep dismissing classes by hand. Call on the blue phone when you’re ready.",
             "sprite": "visuals/processed/BEAR_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -2376,32 +2223,29 @@
     {
       "id": "bear_03",
       "character_id": "bear",
-      "title": "Missing Classroom Shapes",
+      "title": "Shapes for Class",
       "type": "collect",
       "destination_id": "school_neighborhood",
       "destination_label": "Skyline Court School",
-      "objective": "Collect 6 shapes and return to school",
+      "objective": "Collect 6 classroom shapes and return to Skyline Court School",
       "dialogue": {
         "start": [
           {
             "speaker": "Bear",
-            "text": "Our learning shapes blew out of the classroom box!",
-            "sprite": "visuals/processed/BEAR_4_annoyed.png"
+            "text": "Six pieces from my geometry set went missing near the school. Bring them back to Skyline Court and I can run the lesson as planned.",
+            "sprite": "visuals/processed/BEAR_4_annoyed.png",
+            "reply": "I’ll look for all six pieces."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Bear",
-            "text": "Triangle, circle, star: all here!",
+            "text": "The set’s complete. I can put one piece on each table.",
             "sprite": "visuals/processed/BEAR_3_teach.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the set with you.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2409,16 +2253,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Koala gathered the last classroom shapes before the next lesson."
+            "speaker": "Bear",
+            "text": "I’ll hold the lesson materials here. Call on the blue phone when you can finish.",
+            "sprite": "visuals/processed/BEAR_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2454,32 +2295,29 @@
     {
       "id": "crow_01",
       "character_id": "crow",
-      "title": "Mystery Smoke",
+      "title": "The Clocktower Alarm",
       "type": "fire",
       "destination_id": "old_clocktower",
       "destination_label": "Old Clocktower",
-      "objective": "Extinguish 3 clocktower fire spots",
+      "objective": "Put out the fire at the Old Clocktower",
       "dialogue": {
         "start": [
           {
             "speaker": "Crow",
-            "text": "A mysterious puff of smoke is coming from the clocktower!",
-            "sprite": "visuals/processed/CROW_5_distressed.png"
+            "text": "I saw flames through the clocktower’s lower window. The square is clear and I’ll keep it that way.",
+            "sprite": "visuals/processed/CROW_5_distressed.png",
+            "reply": "I’ll approach through the square."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Crow",
-            "text": "Case closed: a spark, not a dragon!",
+            "text": "The flame never reached the clock. I’ll note where it started for the chief.",
             "sprite": "visuals/processed/CROW_2_inspect.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the square clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2487,17 +2325,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Crow",
-            "text": "Panda solved the fire part of the mystery.",
+            "text": "I’ll keep the square closed. Call again on the red phone when you’re ready.",
             "sprite": "visuals/processed/CROW_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -2590,32 +2424,29 @@
     {
       "id": "crow_03",
       "character_id": "crow",
-      "title": "The Missing Footprints",
+      "title": "The Town Square Trail",
       "type": "collect",
       "destination_id": "town_square",
       "destination_label": "Town Square",
-      "objective": "Collect 7 clue cards and return to detective office",
+      "objective": "Collect 7 clue cards and return to the Town Square marker",
       "dialogue": {
         "start": [
           {
             "speaker": "Crow",
-            "text": "Someone dropped my numbered clue cards all over town!",
-            "sprite": "visuals/processed/CROW_4_annoyed.png"
+            "text": "Seven clue cards are out around the square. Bring them to my marker. Together they should tell us where the trail ends.",
+            "sprite": "visuals/processed/CROW_4_annoyed.png",
+            "reply": "I’ll bring you the full set."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Crow",
-            "text": "Every clue accounted for. Brilliant detective work!",
+            "text": "All seven fit. The trail ends right where it started.",
             "sprite": "visuals/processed/CROW_2_inspect.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the cards with you.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2623,16 +2454,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Pigeon found the final clues and left them safely with Crow."
+            "speaker": "Crow",
+            "text": "I’ll keep my notes here. Call on the blue phone when you’re ready.",
+            "sprite": "visuals/processed/CROW_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2668,32 +2496,29 @@
     {
       "id": "kangaroo_01",
       "character_id": "kangaroo",
-      "title": "Construction Site Sparks",
+      "title": "Fire on the Building Site",
       "type": "fire",
       "destination_id": "industrial_building_site",
       "destination_label": "Industrial Building Site",
-      "objective": "Extinguish 3 construction-site fire spots",
+      "objective": "Put out the fire at the Industrial Building Site",
       "dialogue": {
         "start": [
           {
             "speaker": "Kangaroo",
-            "text": "Sparks! A crate is burning at our worksite!",
-            "sprite": "visuals/processed/KANGAROO_5_distressed.png"
+            "text": "A stack of crates caught fire on the site. My crew is outside the fence. I’ve pulled the gate open for the truck.",
+            "sprite": "visuals/processed/KANGAROO_5_distressed.png",
+            "reply": "I’ll use the site gate."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Kangaroo",
-            "text": "Woohoo! Safe site, happy crew!",
+            "text": "Nothing beyond the crate stack caught. I’ll keep the crew out while we check the site.",
             "sprite": "visuals/processed/KANGAROO_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the gate clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2701,17 +2526,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Kangaroo",
-            "text": "Panda cleared the site and put out the fire.",
+            "text": "The crew will stay outside the fence. Call on the red phone when you’re ready.",
             "sprite": "visuals/processed/KANGAROO_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -2736,32 +2557,29 @@
     {
       "id": "kangaroo_02",
       "character_id": "kangaroo",
-      "title": "The Wobbly Walkway",
+      "title": "Footbridge Repair",
       "type": "fix",
       "destination_id": "industrial_footbridge",
       "destination_label": "Industrial Footbridge",
-      "objective": "Reach the footbridge and trigger the repair",
+      "objective": "Stop at the Industrial Footbridge to repair the walkway",
       "dialogue": {
         "start": [
           {
             "speaker": "Kangaroo",
-            "text": "The walkway is loose! We need it fixed before anyone crosses!",
-            "sprite": "visuals/processed/KANGAROO_5_distressed.png"
+            "text": "A section of the footbridge is loose. My crew has closed both ends. Bring the truck to the crossing marker.",
+            "sprite": "visuals/processed/KANGAROO_5_distressed.png",
+            "reply": "I’ll meet you at the crossing."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Kangaroo",
-            "text": "Solid as a rock! Hop across!",
+            "text": "The walkway is steady again. We can open both ends.",
             "sprite": "visuals/processed/KANGAROO_2_drill.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll move out before anyone crosses.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2769,17 +2587,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Kangaroo",
-            "text": "Beaver and the crew secured the walkway safely.",
+            "text": "The crossing will stay closed. Call on the blue phone when you’re ready.",
             "sprite": "visuals/processed/KANGAROO_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -2802,32 +2616,29 @@
     {
       "id": "kangaroo_03",
       "character_id": "kangaroo",
-      "title": "Scattered Screws",
+      "title": "The Missing Fasteners",
       "type": "collect",
       "destination_id": "industrial_construction_zone",
       "destination_label": "Industrial Construction Zone",
-      "objective": "Collect 8 screw boxes and return to site",
+      "objective": "Collect 8 screw boxes and return to the Industrial Construction Zone",
       "dialogue": {
         "start": [
           {
             "speaker": "Kangaroo",
-            "text": "My screw box fell off the beam! Please find them before anyone steps on them!",
-            "sprite": "visuals/processed/KANGAROO_5_distressed.png"
+            "text": "Eight boxes of screws slid off a pallet. Bring them back to the construction zone. The crew needs them for the next section.",
+            "sprite": "visuals/processed/KANGAROO_5_distressed.png",
+            "reply": "I’ll collect the boxes and bring them to the crew."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Kangaroo",
-            "text": "All gathered! Safety boots say thanks!",
+            "text": "Eight boxes. The crew can finish the section before shift change.",
             "sprite": "visuals/processed/KANGAROO_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the unloading area clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2835,16 +2646,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Beaver and the crew picked up the remaining screws safely."
+            "speaker": "Kangaroo",
+            "text": "I’ll keep the pallet here. Call on the blue phone when you can finish.",
+            "sprite": "visuals/processed/KANGAROO_5_distressed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2880,32 +2688,29 @@
     {
       "id": "cheetah_01",
       "character_id": "cheetah",
-      "title": "Granny’s Kitchen Smoke",
+      "title": "Fire in Granny’s Kitchen",
       "type": "fire",
       "destination_id": "granny_cheetah_apartment",
-      "destination_label": "Granny Cheetah Apartment",
-      "objective": "Extinguish 2 kitchen fire spots",
+      "destination_label": "Granny Cheetah’s apartment building",
+      "objective": "Put out the fire at Granny Cheetah’s apartment building",
       "dialogue": {
         "start": [
           {
             "speaker": "Granny Cheetah",
-            "text": "My oven made a smoky surprise. Not my best recipe!",
-            "sprite": "visuals/processed/CHEETAH_5_distressed.png"
+            "text": "My oven caught fire. We’re all downstairs, and there’s room for your truck outside. Dinner may be late.",
+            "sprite": "visuals/processed/CHEETAH_5_distressed.png",
+            "reply": "I’ll come to the apartment entrance."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Granny Cheetah",
-            "text": "Ha! Next time, I will order cake. Thank you!",
+            "text": "The kitchen fire is out. I think I’ll order dinner.",
             "sprite": "visuals/processed/CHEETAH_2_wave.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "That sounds sensible.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2913,17 +2718,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Granny Cheetah",
-            "text": "Panda cleared the kitchen and Granny enjoyed tea.",
+            "text": "We’ll wait downstairs. Pick up the red phone when you’re ready to come back.",
             "sprite": "visuals/processed/CHEETAH_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -2948,32 +2749,29 @@
     {
       "id": "cheetah_02",
       "character_id": "cheetah",
-      "title": "The Broken Elevator",
+      "title": "Elevator Out of Service",
       "type": "fix",
       "destination_id": "granny_cheetah_apartment",
       "destination_label": "Granny Cheetah Apartment",
-      "objective": "Reach the apartment lobby and restore elevator service",
+      "objective": "Stop at Granny Cheetah’s apartment building to restore elevator service",
       "dialogue": {
         "start": [
           {
             "speaker": "Granny Cheetah",
-            "text": "I want to visit my friends tomorrow, but the elevator broke!",
-            "sprite": "visuals/processed/CHEETAH_4_annoyed.png"
+            "text": "The elevator has stopped. I can take the stairs, but some of my neighbors can’t. Bring the truck to the apartment entrance.",
+            "sprite": "visuals/processed/CHEETAH_4_annoyed.png",
+            "reply": "I’ll stop at the entrance marker."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Granny Cheetah",
-            "text": "Wonderful! I can go visiting in style!",
+            "text": "It’s running. I’ll let the neighbors know they can come down.",
             "sprite": "visuals/processed/CHEETAH_2_wave.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’ll leave the entrance clear.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -2981,17 +2779,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "Time is up. Backup is helping now!"
-          },
-          {
             "speaker": "Granny Cheetah",
-            "text": "Beaver repaired it and Granny made her visit.",
+            "text": "I’ll let the neighbors know. Call on the blue phone when you’re ready.",
             "sprite": "visuals/processed/CHEETAH_1_idle.png"
           },
           {
-            "speaker": "Dispatcher",
-            "text": "Everyone is safe. We can try another mission!"
+            "speaker": "Player",
+            "text": "I’ll call again when I’m ready."
           }
         ]
       },
@@ -3014,32 +2808,29 @@
     {
       "id": "cheetah_03",
       "character_id": "cheetah",
-      "title": "Grandma’s Photo Memories",
+      "title": "Postcards from Crowdie",
       "type": "collect",
       "destination_id": "park_and_apartment_blocks",
       "destination_label": "Crowdie Apartments",
-      "objective": "Collect 6 photo postcards and return to Granny",
+      "objective": "Collect 6 postcards and return to the Crowdie Apartments marker",
       "dialogue": {
         "start": [
           {
             "speaker": "Granny Cheetah",
-            "text": "My photo postcards got scattered by the wind!",
-            "sprite": "visuals/processed/CHEETAH_4_annoyed.png"
+            "text": "Six of my old postcards blew away near the apartments. I remember where they came from. I’d like to have them back.",
+            "sprite": "visuals/processed/CHEETAH_4_annoyed.png",
+            "reply": "I’ll find the postcards and bring them to you."
           }
         ],
         "success": [
           {
-            "speaker": "Dispatcher",
-            "text": "Mission complete!"
-          },
-          {
             "speaker": "Granny Cheetah",
-            "text": "Oh, these memories! Let me tell you a story.",
+            "text": "All six. This one’s from the year the station opened. I’ll show you sometime.",
             "sprite": "visuals/processed/CHEETAH_1_idle.png"
           },
           {
             "speaker": "Player",
-            "text": "Happy to help!",
+            "text": "I’d like that.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
@@ -3047,16 +2838,13 @@
         ],
         "failure": [
           {
-            "speaker": "Dispatcher",
-            "text": "We will pause this search and keep everyone safe."
-          },
-          {
-            "speaker": "Dispatcher",
-            "text": "Pigeon returned the remaining photo postcards to Granny Cheetah."
+            "speaker": "Granny Cheetah",
+            "text": "I’ll keep the album open. Call on the blue phone when you can finish.",
+            "sprite": "visuals/processed/CHEETAH_4_annoyed.png"
           },
           {
             "speaker": "Player",
-            "text": "I can try again another day!",
+            "text": "I’ll call again when I’m ready.",
             "sprite_by_playable_character_id": {
               "bunny": "visuals/processed/BUNNY_1_idle.png"
             }
