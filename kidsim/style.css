@@ -245,6 +245,8 @@ kbd {
 }
 
 .playfield {
+  --control-inset: clamp(8px, 1.2vw, 16px);
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   border: 2px solid #bdd8d4;
@@ -253,8 +255,6 @@ kbd {
   min-height: 0;
   min-width: 0;
   background-color: #cfe9e5;
-  background-image: radial-gradient(circle, #729e961f 1px, transparent 1.5px);
-  background-size: 18px 18px;
 }
 
 .town { position: relative; min-height: 0; min-width: 0; }
@@ -301,26 +301,22 @@ kbd {
 .destination[data-edge="right"]::after { top: 50%; left: 100%; transform: translateY(-50%) rotate(-90deg); }
 #station-label[data-edge] { visibility: hidden; }
 
-.touch-rail { display: none; }
 .game[data-touch="true"] .bindings { display: none; }
 
-.game[data-touch="true"] .playfield {
-  grid-template-columns: auto minmax(0, 1fr) auto;
+.game:not([data-touch="true"]) :is(.dpad, .spray-button) {
+  display: none;
 }
 
-.game[data-touch="true"] .touch-rail {
-  display: grid;
-  align-items: end;
+.dpad,
+.spray-button {
+  position: absolute;
+  bottom: var(--control-inset);
   z-index: 3;
-  padding-block: clamp(8px, 3vh, 24px);
 }
-
-.drive-rail { padding-inline: clamp(3px, 1vw, 12px) 0; }
-.spray-rail { padding-inline: 0 clamp(3px, 1vw, 12px); }
-.spray-rail::before { grid-area: 1 / 1; content: ""; width: clamp(62px, 10vw, 105px); }
 
 .dpad {
-  --button-size: clamp(44px, 7vw, 66px);
+  --button-size: clamp(44px, min(7vw, 17dvh), 66px);
+  left: var(--control-inset);
   display: grid;
   grid-template-columns: repeat(3, var(--button-size));
   grid-template-rows: repeat(2, var(--button-size));
@@ -372,11 +368,10 @@ button {
 .dpad button.is-held { background: #ffdc83; border-color: #ad6d30; box-shadow: 0 3px 0 #ad6d30; }
 
 .spray-button {
-  grid-area: 1 / 1;
-  align-self: end;
+  right: var(--control-inset);
   gap: 2px;
   min-height: 68px;
-  width: 100%;
+  width: clamp(62px, 10vw, 105px);
   padding: 6px 2px;
   font-size: clamp(13px, 2.4vw, 21px);
   color: #084e67;
@@ -411,7 +406,6 @@ button {
   .lesson-art { gap: 3px; }
   .game-name { font-size: 11px; }
   h1 { font-size: clamp(20px, 3vw, 32px); }
-  .game[data-touch="true"] .touch-rail { padding-bottom: 7px; }
 }
 
 @media (orientation: portrait) {

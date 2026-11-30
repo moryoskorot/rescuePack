@@ -42,14 +42,6 @@
         </div>
       </header>
       <div class="playfield">
-        <div class="touch-rail drive-rail">
-          <div class="dpad" id="dpad" role="group" aria-label="Drive the firetruck">
-            <button type="button" data-direction="up" aria-label="Drive up"></button>
-            <button type="button" data-direction="left" aria-label="Drive left"></button>
-            <button type="button" data-direction="down" aria-label="Drive down"></button>
-            <button type="button" data-direction="right" aria-label="Drive right"></button>
-          </div>
-        </div>
         <section class="town" aria-label="Town">
           <div class="marker" id="station-label" aria-hidden="true" hidden>Fire station</div>
           <div class="marker destination" id="destination" aria-hidden="true" hidden>
@@ -61,12 +53,16 @@
             <button type="button" data-retry>Try again</button>
           </div>
         </section>
-        <div class="touch-rail spray-rail">
-          <button class="spray-button" id="spray-button" type="button" hidden>
-            <img alt="" draggable="false" src="./assets/water.png">
-            Spray
-          </button>
+        <div class="dpad" id="dpad" role="group" aria-label="Drive the firetruck">
+          <button type="button" data-direction="up" aria-label="Drive up"></button>
+          <button type="button" data-direction="left" aria-label="Drive left"></button>
+          <button type="button" data-direction="down" aria-label="Drive down"></button>
+          <button type="button" data-direction="right" aria-label="Drive right"></button>
         </div>
+        <button class="spray-button" id="spray-button" type="button" hidden>
+          <img alt="" draggable="false" src="./assets/water.png">
+          Spray
+        </button>
       </div>
     </main>
     <div class="rotate" role="status">
