@@ -19,6 +19,8 @@ const sprayBindingLabel = document.querySelector('#spray-binding-label');
 const dpad = document.querySelector('#dpad');
 const sprayButton = document.querySelector('#spray-button');
 const sprayButtonLabel = document.querySelector('#spray-button-label');
+const sprayIcon = sprayButton.querySelector('img');
+const refillRipple = sprayButton.querySelector('.refill-ripple');
 const stationLabel = document.querySelector('#station-label');
 const marker = document.querySelector('#destination');
 const markerIcon = document.querySelector('#destination-icon');
@@ -70,6 +72,7 @@ fullscreenButton.addEventListener('click', async event => {
 
 const coarsePointer = matchMedia('(any-pointer: coarse)');
 const portrait = matchMedia('(orientation: portrait)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let touchUsed = false;
 function updateTouchLayout() {
   game.dataset.touch = String(touchUsed || coarsePointer.matches);
@@ -119,6 +122,7 @@ const refillPrompts = {
   gamepad: { text: 'Tap A / ✕ quickly to fill up', image: waterIcon },
   touch: { text: 'Tap Refill quickly', image: waterIcon },
 };
+const tankFullPrompt = { text: 'Tank full!', image: waterIcon };
 
 let shownPrompt;
 let shownPhase;
@@ -126,12 +130,38 @@ let shownDirection;
 let shownSpray;
 const touchArrows = Object.fromEntries([...dpad.querySelectorAll('button')].map(button => [button.dataset.direction, button]));
 
+let refillAnimations = [];
+function playRefillFeedback(filled) {
+  for (const animation of refillAnimations) animation.cancel();
+  refillAnimations = [refillProgress.animate({ filter: ['brightness(1.6)', 'brightness(1)'] }, 230)];
+  if (activeDevice === 'touch') navigator.vibrate?.(filled ? 26 : 10);
+
+  if (filled) {
+    if (!reducedMotion.matches) {
+      refillAnimations.push(lessonIcon.animate({ scale: ['0.9', '1.23', '1'] }, { duration: 360, easing: 'ease-out' }));
+    }
+    return;
+  }
+  if (game.dataset.touch !== 'true') return;
+  refillAnimations.push(sprayButton.animate({ backgroundColor: ['#8de7ff', '#e5f8ff'] }, 160));
+  if (!reducedMotion.matches) {
+    refillAnimations.push(
+      sprayIcon.animate({ scale: ['0.82', '1.17', '1'] }, { duration: 210, easing: 'ease-out' }),
+      refillRipple.animate({ opacity: [1, 0], scale: ['0.95', '1.22'] }, { duration: 260, easing: 'ease-out' }),
+    );
+  }
+}
+
 function updateHud(state, input, close) {
   const { phase, fireStrength, refillSpot } = state;
   const fire = phase === 'fire';
   const refill = phase === 'refill';
   const atHydrant = refill && Boolean(refillSpot);
-  const prompt = close ? sprayPrompts[activeDevice] : atHydrant ? refillPrompts[activeDevice] : prompts[phase];
+  let prompt = prompts[phase];
+  const tankFull = phase === 'celebrate' && state.refillProgress === REFILL_PRESSES;
+  if (close) prompt = sprayPrompts[activeDevice];
+  else if (atHydrant) prompt = refillPrompts[activeDevice];
+  else if (tankFull) prompt = tankFullPrompt;
   if (shownPrompt !== prompt) {
     instruction.textContent = prompt.text;
     lessonIcon.src = prompt.image;
@@ -149,10 +179,12 @@ function updateHud(state, input, close) {
   }
   marker.hidden = phase === 'celebrate' || refill || close;
   sprayButton.hidden = sprayBinding.hidden = !fire && !atHydrant;
-  refillProgress.hidden = !atHydrant;
-  if (atHydrant) refillProgress.value = state.refillProgress;
+  refillProgress.hidden = !atHydrant && !tankFull;
+  refillProgress.classList.toggle('is-full', tankFull);
+  if (atHydrant || tankFull) refillProgress.value = state.refillProgress;
   if (fire) fireProgress.value = fireStrength;
   sprayButton.classList.toggle('in-range', close || atHydrant);
+  sprayButton.classList.toggle('is-refilling', atHydrant);
   if (shownDirection !== input.direction) {
     touchArrows[shownDirection]?.classList.remove('is-held');
     touchArrows[input.direction]?.classList.add('is-held');
@@ -168,16 +200,19 @@ async function run() {
   const houses = createNeighborhood();
   const town = await createTown(host, houses, fireIcon);
   const tutorial = createTutorial(houses, town.obstacles);
+  const { state } = tutorial;
   let lastTime = 0;
   function frame(time) {
     const seconds = (time - lastTime) / 1000;
     lastTime = time;
     if (!document.hidden && !portrait.matches) {
       const input = controls.sample();
+      const wasRefilling = state.phase === 'refill';
       tutorial.step(Math.min(seconds, 0.05), input, seconds);
-      const { state } = tutorial;
       const close = canSpray(state);
       updateHud(state, input, close);
+      const filled = wasRefilling && state.phase === 'celebrate';
+      if (input.actionPresses && (state.refillSpot || filled)) playRefillFeedback(filled);
       town.render(state, time / 1000, close, zoomed);
       if (!stationLabel.hidden) town.project(stationLabel, STATION.x, 6.9, STATION.z);
       if (state.phase === 'refill') {

@@ -205,10 +205,16 @@ progress::-webkit-progress-bar { background: #ebdcc5; }
 progress::-webkit-progress-value { background: #d74d2e; border-radius: 1rem; }
 progress::-moz-progress-bar { background: #d74d2e; border-radius: 1rem; }
 
-#refill-progress { background: #d8edf5; }
+#refill-progress {
+  width: clamp(66px, 9vw, 108px);
+  height: 11px;
+  background: #d8edf5;
+}
 #refill-progress::-webkit-progress-bar { background: #d8edf5; }
 #refill-progress::-webkit-progress-value { background: #1689ae; }
 #refill-progress::-moz-progress-bar { background: #1689ae; }
+#refill-progress.is-full::-webkit-progress-value { background: #148066; }
+#refill-progress.is-full::-moz-progress-bar { background: #148066; }
 
 .bindings {
   display: flex;
@@ -389,6 +395,42 @@ button {
 .spray-button img { width: clamp(32px, 5vw, 52px); aspect-ratio: 1; object-fit: contain; }
 .spray-button.is-held { background: #99e6ff; }
 .spray-button.in-range { outline: 3px solid #227b9a; outline-offset: 2px; }
+
+.refill-cue,
+.refill-ripple { display: none; pointer-events: none; }
+
+.spray-button.is-refilling :is(.refill-cue, .refill-ripple) { display: block; position: absolute; }
+
+.refill-cue {
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 4px 9px;
+  border: 1px solid #fff3be;
+  border-radius: 999px;
+  color: #553612;
+  background: #ffdd75;
+  box-shadow: 0 2px 0 #866324;
+  font-size: clamp(12px, 1.6vw, 17px);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.refill-ripple {
+  inset: -3px;
+  border: 3px solid #ffe38d;
+  border-radius: inherit;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spray-button.is-refilling .refill-cue { animation: refill-cue 0.9s ease-in-out infinite; }
+
+  @keyframes refill-cue {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+}
 
 .load-error {
   position: absolute;

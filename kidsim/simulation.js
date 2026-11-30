@@ -99,7 +99,6 @@ export function createTutorial(houses, obstacles, random = Math.random) {
   let fireObjectives;
   let refillObjectives;
   let refillRouteOrigin;
-  let refillElapsed = 0;
   const navigation = createRoadNavigation({
     findRoute: findTownRoute,
     lookAhead: Infinity,
@@ -122,6 +121,7 @@ export function createTutorial(houses, obstacles, random = Math.random) {
     state.fireHouse = options[Math.floor(random() * options.length)];
     fireObjectives = [{ ...state.fireHouse.approach, id: state.fireHouse.id, color: 'blue' }];
     state.fireStrength = FIRE_STRENGTH;
+    state.refillProgress = 0;
     state.phase = 'fire';
   }
 
@@ -137,22 +137,14 @@ export function createTutorial(houses, obstacles, random = Math.random) {
     if (spot !== state.refillSpot) {
       state.refillSpot = spot;
       state.refillProgress = 0;
-      refillElapsed = 0;
     }
     if (!spot) return;
     refillRouteOrigin = undefined;
-    if (state.refillProgress > 0) {
-      refillElapsed += seconds;
-      const ticks = Math.floor(refillElapsed + 1e-9);
-      state.refillProgress = Math.max(0, state.refillProgress - ticks * REFILL_DECAY);
-      refillElapsed = state.refillProgress > 0 ? Math.max(0, refillElapsed - ticks) : 0;
-    }
-    state.refillProgress += actionPresses;
+    const remaining = Math.max(0, state.refillProgress - seconds * REFILL_DECAY);
+    state.refillProgress = Math.min(REFILL_PRESSES, remaining + actionPresses);
     if (state.refillProgress < REFILL_PRESSES) return;
     state.firesSinceRefill = 0;
     state.refillSpot = null;
-    state.refillProgress = 0;
-    refillElapsed = 0;
     celebrate();
   }
 

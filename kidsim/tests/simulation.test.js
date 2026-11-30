@@ -228,24 +228,28 @@ test('any hydrant can fill the tank and holding the spray button gives no refill
     assert.equal(game.state.refillProgress, 0);
     for (let tap = 0; tap < 12; tap++) game.step(0.5, { actionPresses: 1 });
     assert.equal(game.state.phase, 'refill', 'two taps per second only keep up with the decay');
-    assert.equal(game.state.refillProgress, 2);
-    for (let tap = 0; tap < 4; tap++) game.step(0.1, { actionPresses: 1 });
+    assert.equal(game.state.refillProgress, 1);
+    for (let tap = 0; tap < 7; tap++) game.step(0.1, { actionPresses: 1 });
     assert.equal(game.state.phase, 'celebrate');
+    assert.equal(game.state.refillProgress, REFILL_PRESSES);
     assert.equal(game.state.firesSinceRefill, 0);
     game.step(2);
     assert.equal(game.state.phase, 'fire');
+    assert.equal(game.state.refillProgress, 0);
   }
 });
 
-test('refill loses two per elapsed second, and leaving the ring resets the meter', () => {
+test('refill drains smoothly by elapsed time, and leaving the ring resets the meter', () => {
   const game = setup();
   reachFirstRefill(game);
   game.state.player.x = REFILL_SPOTS[0].x;
   game.state.player.z = REFILL_SPOTS[0].z;
   game.step(0.05, { actionPresses: 5 });
-  game.step(0.05, {}, 0.9);
-  assert.equal(game.state.refillProgress, 5);
-  game.step(0.05, {}, 0.1);
+  game.step(0.05, {}, 0.25);
+  assert.equal(game.state.refillProgress, 4.5);
+  game.step(0.05, {}, 0.5);
+  assert.equal(game.state.refillProgress, 3.5);
+  game.step(0.05, {}, 0.25);
   assert.equal(game.state.refillProgress, 3);
   game.step(0.05, {}, 1);
   assert.equal(game.state.refillProgress, 1);
