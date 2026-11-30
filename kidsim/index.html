@@ -19,6 +19,7 @@
           <div class="lesson-art">
             <img id="lesson-icon" alt="" draggable="false" src="./assets/hose-kit.png">
             <progress id="fire-progress" max="60" value="60" aria-label="Fire strength" hidden></progress>
+            <progress id="refill-progress" value="0" aria-label="Water refill progress" hidden></progress>
           </div>
         </section>
         <aside class="bindings" aria-label="Controls">
@@ -28,7 +29,7 @@
           </div>
           <div class="binding" id="spray-binding" hidden>
             <span class="keys" id="spray-keys"><kbd>Space</kbd></span>
-            <span>Spray</span>
+            <span id="spray-binding-label">Spray</span>
           </div>
         </aside>
         <div class="view-controls" role="group" aria-label="Game view">
@@ -61,7 +62,7 @@
         </div>
         <button class="spray-button" id="spray-button" type="button" hidden>
           <img alt="" draggable="false" src="./assets/water.png">
-          Spray
+          <span id="spray-button-label">Spray</span>
         </button>
       </div>
     </main>

@@ -205,6 +205,11 @@ progress::-webkit-progress-bar { background: #ebdcc5; }
 progress::-webkit-progress-value { background: #d74d2e; border-radius: 1rem; }
 progress::-moz-progress-bar { background: #d74d2e; border-radius: 1rem; }
 
+#refill-progress { background: #d8edf5; }
+#refill-progress::-webkit-progress-bar { background: #d8edf5; }
+#refill-progress::-webkit-progress-value { background: #1689ae; }
+#refill-progress::-moz-progress-bar { background: #1689ae; }
+
 .bindings {
   display: flex;
   align-items: center;
@@ -300,6 +305,8 @@ kbd {
 .destination[data-edge="left"]::after { top: 50%; left: auto; right: 100%; transform: translateY(-50%) rotate(90deg); }
 .destination[data-edge="right"]::after { top: 50%; left: 100%; transform: translateY(-50%) rotate(-90deg); }
 #station-label[data-edge] { visibility: hidden; }
+.refill-marker { background: #0f607b; border-color: #a6eeff; }
+.refill-marker[data-edge] { visibility: hidden; }
 
 .game[data-touch="true"] .bindings { display: none; }
 

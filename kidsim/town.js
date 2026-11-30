@@ -2,7 +2,10 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { firetruckNozzleWorld } from '../src/firetruck-nozzle.js';
-import { ARRIVAL_RADIUS, DIRECTIONS, FIRE_STRENGTH, HYDRANTS, KIT, LESSON_ARROW_X, ROAD_WIDTH, ROAD_X, ROAD_Z, SPRAY_RADIUS, START, STATION } from './simulation.js';
+import {
+  ARRIVAL_RADIUS, DIRECTIONS, FIRE_STRENGTH, HYDRANTS, KIT, LESSON_ARROW_X, REFILL_PRESSES, REFILL_RADIUS, REFILL_SPOTS,
+  ROAD_WIDTH, ROAD_X, ROAD_Z, SPRAY_RADIUS, START, STATION,
+} from './simulation.js';
 
 const GROUND = 0.11;
 const BOARD_WIDTH = 109;
@@ -146,7 +149,7 @@ function createRouteChevrons(scene) {
   shape.closePath();
   const geometry = new THREE.ShapeGeometry(shape).translate(0.165, 0, 0);
   const lessonColor = new THREE.Color(0xffdc65);
-  const fireColor = new THREE.Color(0x7cdeff);
+  const blue = new THREE.Color(0x7cdeff);
   const peakColor = new THREE.Color(0xffffff);
   const lessonRoutes = {
     pickup: LESSON_ARROW_X.map(x => ({ x, z: -1.55, dx: 1, dz: 0, metre: x - START.x })),
@@ -166,8 +169,8 @@ function createRouteChevrons(scene) {
 
   return function update(state, pulseTime) {
     const lesson = lessonRoutes[state.phase];
-    const markers = lesson ?? state.fireArrows;
-    const baseColor = lesson ? lessonColor : fireColor;
+    const markers = lesson ?? state.roadArrows;
+    const baseColor = lesson ? lessonColor : blue;
     for (const [i, { x, z, dx, dz, metre, opacity }] of markers.entries()) {
       const arrow = route.children[i] ?? addArrow();
       const fade = lesson ? state.arrowOpacity[i] : opacity;
@@ -262,6 +265,13 @@ export async function createTown(host, houses, fireImage) {
   const sprayRing = ring(SPRAY_RADIUS, 0x45d1f6, 0x7be7ff);
   const updateRoute = createRouteChevrons(scene);
   scene.add(lessonRing, sprayRing);
+  const refillRings = REFILL_SPOTS.map(spot => {
+    const marker = ring(REFILL_RADIUS, 0x2dc5ed, 0x83e9ff);
+    marker.position.x = spot.x;
+    marker.position.z = spot.z;
+    scene.add(marker);
+    return marker;
+  });
 
   const smokeMaterial = new THREE.MeshBasicMaterial({ color: 0x79828c, transparent: true, depthWrite: false });
   const smokeGeometry = new THREE.IcosahedronGeometry(1, 0);
@@ -357,6 +367,13 @@ export async function createTown(host, houses, fireImage) {
     lessonRing.position.z = goal.z;
     sprayRing.visible = fire;
     sprayRing.children[0].material.opacity = close ? 0.66 : 0.28 + Math.sin(motionTime * 4) * 0.08;
+    for (const [i, marker] of refillRings.entries()) {
+      marker.visible = phase === 'refill';
+      if (marker.visible) {
+        const active = state.refillSpot === REFILL_SPOTS[i];
+        marker.children[0].material.opacity = active ? 0.42 + 0.32 * state.refillProgress / REFILL_PRESSES : 0.34;
+      }
+    }
 
     for (const part of fireParts) part.visible = fire;
     for (const drop of drops) drop.visible = spraying;

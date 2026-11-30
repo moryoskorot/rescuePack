@@ -16,6 +16,9 @@ export const START = { x: -36, z: 0 };
 export const KIT = { x: 42, z: 0 };
 export const LESSON_ARROW_X = [-29, -19, -8, 8, 19, 31];
 export const HYDRANTS = [{ x: -43, z: 4 }, { x: 4.6, z: 4 }, { x: 43, z: 4 }];
+export const REFILL_SPOTS = HYDRANTS.map(({ x }, index) => ({ x, z: 0, id: `hydrant-${index}`, color: 'blue' }));
+export const REFILL_RADIUS = 5.4;
+export const REFILL_PRESSES = 6;
 export const TRUCK_RADIUS = 2.4;
 export const TRUCK_SPEED = 15;
 export const SPRAY_RADIUS = 5.2;
@@ -24,11 +27,14 @@ export const FIRE_STRENGTH = 60;
 export const WATER_POWER = 3 * WATER_TUNING_DEFAULTS.projectilesPerSecond * WATER_TUNING_DEFAULTS.extinguishPerProjectile;
 
 const CELEBRATION_SECONDS = 1.45;
+const FIRES_PER_REFILL = 3;
+const REFILL_DECAY = 2;
+const REFILL_ROUTE_REFRESH_DISTANCE = 3;
 const ARROW_FADE_SECONDS = 0.4;
 const ARROW_PASS_CLEARANCE = 0.5;
 const HOUSE_TYPES = ['a', 'c', 'e', 'h', 'i', 'j', 'l', 'o', 'p', 'q', 'r'];
 const LIMITS = { x: 52, z: 26 };
-const findFireRoute = createRoadRouter(
+const findTownRoute = createRoadRouter(
   ROAD_X.map(x => ({ x, minZ: ROAD_Z[0], maxZ: ROAD_Z.at(-1) })),
   ROAD_Z.map(z => ({ z, minX: ROAD_X[0], maxX: ROAD_X.at(-1) })),
 );
@@ -80,16 +86,22 @@ export function createTutorial(houses, obstacles, random = Math.random) {
     phase: 'pickup',
     player: { ...START, direction: 'right' },
     arrowOpacity: LESSON_ARROW_X.map(() => 1),
-    fireArrows: [],
+    roadArrows: [],
     fireHouse: null,
     fireStrength: 0,
     spraying: false,
+    firesSinceRefill: 0,
+    refillSpot: null,
+    refillProgress: 0,
   };
   let celebrationLeft = 0;
   let routeProgress = START.x;
   let fireObjectives;
-  const fireNavigation = createRoadNavigation({
-    findRoute: findFireRoute,
+  let refillObjectives;
+  let refillRouteOrigin;
+  let refillElapsed = 0;
+  const navigation = createRoadNavigation({
+    findRoute: findTownRoute,
     lookAhead: Infinity,
     trackingWidth: ROAD_WIDTH / 2 + 1,
   });
@@ -113,9 +125,49 @@ export function createTutorial(houses, obstacles, random = Math.random) {
     state.phase = 'fire';
   }
 
+  function celebrate() {
+    state.phase = 'celebrate';
+    state.roadArrows = [];
+    navigation.clear();
+    celebrationLeft = CELEBRATION_SECONDS;
+  }
+
+  function refill(seconds, actionPresses) {
+    const spot = REFILL_SPOTS.find(candidate => within(state.player, candidate, REFILL_RADIUS)) ?? null;
+    if (spot !== state.refillSpot) {
+      state.refillSpot = spot;
+      state.refillProgress = 0;
+      refillElapsed = 0;
+    }
+    if (!spot) return;
+    refillRouteOrigin = undefined;
+    if (state.refillProgress > 0) {
+      refillElapsed += seconds;
+      const ticks = Math.floor(refillElapsed + 1e-9);
+      state.refillProgress = Math.max(0, state.refillProgress - ticks * REFILL_DECAY);
+      refillElapsed = state.refillProgress > 0 ? Math.max(0, refillElapsed - ticks) : 0;
+    }
+    state.refillProgress += actionPresses;
+    if (state.refillProgress < REFILL_PRESSES) return;
+    state.firesSinceRefill = 0;
+    state.refillSpot = null;
+    state.refillProgress = 0;
+    refillElapsed = 0;
+    celebrate();
+  }
+
+  function closestRefillObjectives(position) {
+    if (state.refillSpot) return [];
+    if (!refillRouteOrigin || !within(position, refillRouteOrigin, REFILL_ROUTE_REFRESH_DISTANCE)) {
+      refillRouteOrigin = position;
+      refillObjectives = [findTownRoute(position, REFILL_SPOTS).objective];
+    }
+    return refillObjectives;
+  }
+
   return {
     state,
-    step(seconds, { direction, spray = false } = {}) {
+    step(seconds, { direction, spray = false, actionPresses = 0 } = {}, elapsed = seconds) {
       movePlayer(state.player, direction, seconds, obstacles);
       state.spraying = false;
 
@@ -138,20 +190,29 @@ export function createTutorial(houses, obstacles, random = Math.random) {
           if (state.fireStrength <= 1e-6) {
             state.fireStrength = 0;
             state.spraying = false;
-            state.phase = 'celebrate';
-            state.fireArrows = [];
-            fireNavigation.clear();
-            celebrationLeft = CELEBRATION_SECONDS;
+            state.firesSinceRefill++;
+            celebrate();
           }
           break;
         case 'celebrate':
           celebrationLeft -= seconds;
-          if (celebrationLeft <= 0) startFire();
+          if (celebrationLeft <= 0) {
+            if (state.firesSinceRefill === FIRES_PER_REFILL) {
+              state.phase = 'refill';
+              refillRouteOrigin = undefined;
+            } else startFire();
+          }
+          break;
+        case 'refill':
+          refill(elapsed, actionPresses);
           break;
       }
+      const { x, z } = state.player;
       if (state.phase === 'fire') {
-        const { x, z } = state.player;
-        state.fireArrows = fireNavigation.update({ x, z }, canSpray(state) ? [] : fireObjectives, seconds);
+        state.roadArrows = navigation.update({ x, z }, canSpray(state) ? [] : fireObjectives, seconds);
+      } else if (state.phase === 'refill') {
+        const position = { x, z };
+        state.roadArrows = navigation.update(position, closestRefillObjectives(position), seconds);
       }
     },
   };

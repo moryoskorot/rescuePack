@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  FIRE_STRENGTH, KIT, HYDRANTS, ROAD_WIDTH, ROAD_X, ROAD_Z, SPRAY_RADIUS, START, STATION, TRUCK_RADIUS, TRUCK_SPEED, WATER_POWER,
+  FIRE_STRENGTH, KIT, HYDRANTS, REFILL_PRESSES, REFILL_RADIUS, REFILL_SPOTS,
+  ROAD_WIDTH, ROAD_X, ROAD_Z, SPRAY_RADIUS, START, STATION, TRUCK_RADIUS, TRUCK_SPEED, WATER_POWER,
   canSpray, createNeighborhood, createTutorial,
 } from '../simulation.js';
 
@@ -16,6 +17,22 @@ function finishPickup(game) {
   assert.equal(game.state.phase, 'return');
   game.step((KIT.x - START.x) / TRUCK_SPEED, { direction: 'left' });
   assert.equal(game.state.phase, 'fire');
+}
+
+function putOutFire(game) {
+  Object.assign(game.state.player, game.state.fireHouse.approach);
+  game.step(FIRE_STRENGTH / WATER_POWER, { spray: true });
+  assert.equal(game.state.phase, 'celebrate');
+  assert.deepEqual(game.state.roadArrows, []);
+}
+
+function reachFirstRefill(game) {
+  finishPickup(game);
+  for (let fire = 0; fire < 3; fire++) {
+    putOutFire(game);
+    game.step(2);
+  }
+  assert.equal(game.state.phase, 'refill');
 }
 
 test('seven distinct low-rise homes fill the other lots with a roadside approach for each', () => {
@@ -103,14 +120,14 @@ test('every fire has an arrow route along the roads to its spray ring', () => {
   for (let i = 0; i < 7; i++) {
     const game = setup(() => i / 7);
     finishPickup(game);
-    const { fireArrows, fireHouse } = game.state;
+    const { roadArrows, fireHouse } = game.state;
     assert.equal(fireHouse, game.houses[i]);
-    assert.ok(fireArrows.some(arrow => arrow.dz * fireHouse.approach.z > 0.9));
-    for (const { x, z } of fireArrows) {
+    assert.ok(roadArrows.some(arrow => arrow.dz * fireHouse.approach.z > 0.9));
+    for (const { x, z } of roadArrows) {
       assert.ok(ROAD_X.some(road => Math.abs(x - road) < ROAD_WIDTH / 2)
         || ROAD_Z.some(road => Math.abs(z - road) < ROAD_WIDTH / 2));
     }
-    const last = fireArrows.at(-1);
+    const last = roadArrows.at(-1);
     assert.ok(Math.hypot(last.x - fireHouse.approach.x, last.z - fireHouse.approach.z) <= SPRAY_RADIUS + 1.3);
   }
 });
@@ -118,11 +135,11 @@ test('every fire has an arrow route along the roads to its spray ring', () => {
 test('fire arrows fade on passage and recalculate if the truck misses a turn', () => {
   const game = setup();
   finishPickup(game);
-  const first = game.state.fireArrows[0];
+  const first = game.state.roadArrows[0];
   for (let step = 0; step < 14; step++) game.step(0.05, { direction: 'right' });
-  assert.ok(!game.state.fireArrows.includes(first));
+  assert.ok(!game.state.roadArrows.includes(first));
   for (let step = 0; step < 25; step++) game.step(0.05, { direction: 'right' });
-  assert.ok(game.state.fireArrows.some(arrow => !arrow.fading && arrow.z < -6 && Math.abs(arrow.x) < 1));
+  assert.ok(game.state.roadArrows.some(arrow => !arrow.fading && arrow.z < -6 && Math.abs(arrow.x) < 1));
 });
 
 test('the hose requires holding spray in range and clears the fire at three times the default rate', () => {
@@ -138,7 +155,7 @@ test('the hose requires holding spray in range and clears the fire at three time
   game.step(22 / TRUCK_SPEED, { direction: 'up' });
   game.step(12 / TRUCK_SPEED, { direction: 'left' });
   assert.equal(canSpray(game.state), true);
-  assert.deepEqual(game.state.fireArrows, []);
+  assert.deepEqual(game.state.roadArrows, []);
   game.step(4);
   assert.equal(game.state.fireStrength, FIRE_STRENGTH);
   game.step(1, { spray: true });
@@ -162,16 +179,77 @@ test('fires keep cycling, exclude the last home, and start with a full fire each
   finishPickup(game);
   for (let fire = 0; fire < 12; fire++) {
     const previous = game.state.fireHouse;
-    Object.assign(game.state.player, previous.approach);
-    game.step(FIRE_STRENGTH / WATER_POWER, { spray: true });
-    assert.equal(game.state.phase, 'celebrate');
-    assert.deepEqual(game.state.fireArrows, []);
+    putOutFire(game);
     roll = fire % 2 ? 0 : 0.99;
     game.step(2);
+    if ((fire + 1) % 3 === 0) {
+      assert.equal(game.state.phase, 'refill');
+      assert.equal(game.state.fireStrength, 0);
+      const { x, z } = REFILL_SPOTS[0];
+      Object.assign(game.state.player, { x, z });
+      game.step(0, { actionPresses: REFILL_PRESSES });
+      assert.equal(game.state.phase, 'celebrate');
+      game.step(2);
+    }
     assert.equal(game.state.phase, 'fire');
     assert.ok(game.houses.includes(game.state.fireHouse));
     assert.notEqual(game.state.fireHouse, previous);
     assert.equal(game.state.fireStrength, FIRE_STRENGTH);
-    assert.ok(game.state.fireArrows.length);
+    assert.ok(game.state.roadArrows.length);
   }
+});
+
+test('refill arrows lead to the nearest water ring and update if the truck changes course', () => {
+  const game = setup();
+  reachFirstRefill(game);
+  function routeEndsNear(spot) {
+    const last = game.state.roadArrows.filter(arrow => !arrow.fading).at(-1);
+    assert.ok(last);
+    assert.ok(Math.hypot(last.x - spot.x, last.z - spot.z) < REFILL_RADIUS + 2);
+  }
+  routeEndsNear(REFILL_SPOTS[1]);
+  Object.assign(game.state.player, START);
+  game.step(0.05);
+  routeEndsNear(REFILL_SPOTS[0]);
+});
+
+test('any hydrant can fill the tank and holding the spray button gives no refill credit', () => {
+  for (const spot of REFILL_SPOTS) {
+    const game = setup();
+    reachFirstRefill(game);
+    game.step(2, { actionPresses: 6 });
+    assert.equal(game.state.refillProgress, 0);
+    game.state.player.x = spot.x;
+    game.state.player.z = spot.z;
+    game.step(0, { spray: true, actionPresses: 1 });
+    assert.equal(game.state.refillSpot, spot);
+    assert.deepEqual(game.state.roadArrows, []);
+    game.step(2, { spray: true });
+    assert.equal(game.state.refillProgress, 0);
+    for (let tap = 0; tap < 12; tap++) game.step(0.5, { actionPresses: 1 });
+    assert.equal(game.state.phase, 'refill', 'two taps per second only keep up with the decay');
+    assert.equal(game.state.refillProgress, 2);
+    for (let tap = 0; tap < 4; tap++) game.step(0.1, { actionPresses: 1 });
+    assert.equal(game.state.phase, 'celebrate');
+    assert.equal(game.state.firesSinceRefill, 0);
+    game.step(2);
+    assert.equal(game.state.phase, 'fire');
+  }
+});
+
+test('refill loses two per elapsed second, and leaving the ring resets the meter', () => {
+  const game = setup();
+  reachFirstRefill(game);
+  game.state.player.x = REFILL_SPOTS[0].x;
+  game.state.player.z = REFILL_SPOTS[0].z;
+  game.step(0.05, { actionPresses: 5 });
+  game.step(0.05, {}, 0.9);
+  assert.equal(game.state.refillProgress, 5);
+  game.step(0.05, {}, 0.1);
+  assert.equal(game.state.refillProgress, 3);
+  game.step(0.05, {}, 1);
+  assert.equal(game.state.refillProgress, 1);
+  game.step(8 / TRUCK_SPEED, { direction: 'right' });
+  assert.equal(game.state.refillSpot, null);
+  assert.equal(game.state.refillProgress, 0);
 });

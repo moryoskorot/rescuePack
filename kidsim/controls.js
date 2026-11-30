@@ -35,6 +35,8 @@ export function connectControls(dpad, sprayButton, onDevice) {
   const held = new Map();
   const captured = new Map();
   let needsNeutral = false;
+  let actionPresses = 0;
+  let gamepadActionHeld = false;
   let device;
   function report(next) {
     if (next === device) return;
@@ -48,6 +50,8 @@ export function connectControls(dpad, sprayButton, onDevice) {
     }
     captured.clear();
     held.clear();
+    actionPresses = 0;
+    gamepadActionHeld = false;
     needsNeutral = true;
   }
 
@@ -59,7 +63,10 @@ export function connectControls(dpad, sprayButton, onDevice) {
       if (event.code === 'Space' && event.target.closest('.view-controls button')) return;
     }
     event.preventDefault();
-    if (!event.repeat) held.set(event.code, action);
+    if (!event.repeat && !held.has(event.code)) {
+      held.set(event.code, action);
+      if (action === 'spray') actionPresses++;
+    }
     report('keyboard');
   });
   window.addEventListener('keyup', event => held.delete(event.code));
@@ -88,6 +95,7 @@ export function connectControls(dpad, sprayButton, onDevice) {
       surface.setPointerCapture(event.pointerId);
       captured.set(event.pointerId, surface);
       held.set(event.pointerId, action);
+      if (action === 'spray') actionPresses++;
       report('touch');
     });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
@@ -112,6 +120,8 @@ export function connectControls(dpad, sprayButton, onDevice) {
     sample() {
       if (document.hidden) return {};
       const digital = readDigital(held);
+      let presses = actionPresses;
+      actionPresses = 0;
       let gamepad = {};
       for (const pad of navigator.getGamepads?.() ?? []) {
         const input = readGamepad(pad);
@@ -121,9 +131,11 @@ export function connectControls(dpad, sprayButton, onDevice) {
         }
       }
       if (!gamepad.direction && !gamepad.spray) needsNeutral = false;
-      if (needsNeutral) return digital;
+      if (needsNeutral) return { ...digital, actionPresses: presses };
+      if (gamepad.spray && !gamepadActionHeld) presses++;
+      gamepadActionHeld = Boolean(gamepad.spray);
       if (!digital.direction && !digital.spray && (gamepad.direction || gamepad.spray)) report('gamepad');
-      return { direction: digital.direction ?? gamepad.direction, spray: digital.spray || gamepad.spray };
+      return { direction: digital.direction ?? gamepad.direction, spray: digital.spray || gamepad.spray, actionPresses: presses };
     },
   };
 }

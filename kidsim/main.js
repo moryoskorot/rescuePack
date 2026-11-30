@@ -3,7 +3,7 @@ import fireIcon from './assets/fire.png';
 import kitIcon from './assets/hose-kit.png';
 import waterIcon from './assets/water.png';
 import { connectControls } from './controls.js';
-import { FIRE_STRENGTH, KIT, STATION, canSpray, createNeighborhood, createTutorial } from './simulation.js';
+import { FIRE_STRENGTH, KIT, REFILL_PRESSES, REFILL_SPOTS, STATION, canSpray, createNeighborhood, createTutorial } from './simulation.js';
 import { createTown } from './town.js';
 
 const game = document.querySelector('.game');
@@ -11,11 +11,14 @@ const host = document.querySelector('.town');
 const instruction = document.querySelector('#instruction');
 const lessonIcon = document.querySelector('#lesson-icon');
 const fireProgress = document.querySelector('#fire-progress');
+const refillProgress = document.querySelector('#refill-progress');
 const driveKeys = document.querySelector('#drive-keys');
 const sprayKeys = document.querySelector('#spray-keys');
 const sprayBinding = document.querySelector('#spray-binding');
+const sprayBindingLabel = document.querySelector('#spray-binding-label');
 const dpad = document.querySelector('#dpad');
 const sprayButton = document.querySelector('#spray-button');
+const sprayButtonLabel = document.querySelector('#spray-button-label');
 const stationLabel = document.querySelector('#station-label');
 const marker = document.querySelector('#destination');
 const markerIcon = document.querySelector('#destination-icon');
@@ -23,6 +26,15 @@ const markerLabel = document.querySelector('#destination-label');
 const zoomButton = document.querySelector('#zoom-button');
 const fullscreenButton = document.querySelector('#fullscreen-button');
 const viewStatus = document.querySelector('.view-status');
+const refillMarkers = REFILL_SPOTS.map(() => {
+  const label = document.createElement('div');
+  label.className = 'marker refill-marker';
+  label.setAttribute('aria-hidden', 'true');
+  label.hidden = true;
+  label.textContent = 'Water';
+  host.append(label);
+  return label;
+});
 
 game.addEventListener('contextmenu', event => event.preventDefault());
 
@@ -87,18 +99,25 @@ const controls = connectControls(dpad, sprayButton, device => {
 });
 portrait.addEventListener('change', () => controls.clear());
 fireProgress.max = FIRE_STRENGTH;
+refillProgress.max = REFILL_PRESSES;
 document.querySelector('[data-retry]').addEventListener('click', () => location.reload());
 
 const prompts = {
   pickup: { text: 'Drive right to get the hose kit', image: kitIcon, marker: 'Hose kit' },
   return: { text: 'Bring the hose kit back', image: kitIcon, marker: 'Fire station' },
   fire: { text: 'Drive to the blue ring', image: fireIcon, marker: 'Fire!' },
+  refill: { text: 'Drive to any water ring', image: waterIcon },
   celebrate: { text: 'Good job!', image: waterIcon },
 };
 const sprayPrompts = {
   keyboard: { text: 'Hold Space to spray', image: waterIcon },
   gamepad: { text: 'Hold A / ✕ to spray', image: waterIcon },
   touch: { text: 'Hold the spray button', image: waterIcon },
+};
+const refillPrompts = {
+  keyboard: { text: 'Tap Space quickly to fill up', image: waterIcon },
+  gamepad: { text: 'Tap A / ✕ quickly to fill up', image: waterIcon },
+  touch: { text: 'Tap Refill quickly', image: waterIcon },
 };
 
 let shownPrompt;
@@ -108,9 +127,11 @@ let shownSpray;
 const touchArrows = Object.fromEntries([...dpad.querySelectorAll('button')].map(button => [button.dataset.direction, button]));
 
 function updateHud(state, input, close) {
-  const { phase, fireStrength } = state;
+  const { phase, fireStrength, refillSpot } = state;
   const fire = phase === 'fire';
-  const prompt = close ? sprayPrompts[activeDevice] : prompts[phase];
+  const refill = phase === 'refill';
+  const atHydrant = refill && Boolean(refillSpot);
+  const prompt = close ? sprayPrompts[activeDevice] : atHydrant ? refillPrompts[activeDevice] : prompts[phase];
   if (shownPrompt !== prompt) {
     instruction.textContent = prompt.text;
     lessonIcon.src = prompt.image;
@@ -121,14 +142,17 @@ function updateHud(state, input, close) {
     markerLabel.textContent = prompts[phase].marker ?? '';
     markerIcon.src = prompts[phase].image;
     stationLabel.hidden = phase === 'return';
-    sprayButton.hidden = !fire;
-    sprayBinding.hidden = !fire;
+    sprayButtonLabel.textContent = sprayBindingLabel.textContent = refill ? 'Refill' : 'Spray';
     fireProgress.hidden = !fire;
+    for (const label of refillMarkers) label.hidden = !refill;
     shownPhase = phase;
   }
-  marker.hidden = phase === 'celebrate' || close;
+  marker.hidden = phase === 'celebrate' || refill || close;
+  sprayButton.hidden = sprayBinding.hidden = !fire && !atHydrant;
+  refillProgress.hidden = !atHydrant;
+  if (atHydrant) refillProgress.value = state.refillProgress;
   if (fire) fireProgress.value = fireStrength;
-  sprayButton.classList.toggle('in-range', close);
+  sprayButton.classList.toggle('in-range', close || atHydrant);
   if (shownDirection !== input.direction) {
     touchArrows[shownDirection]?.classList.remove('is-held');
     touchArrows[input.direction]?.classList.add('is-held');
@@ -150,12 +174,15 @@ async function run() {
     lastTime = time;
     if (!document.hidden && !portrait.matches) {
       const input = controls.sample();
-      tutorial.step(Math.min(seconds, 0.05), input);
+      tutorial.step(Math.min(seconds, 0.05), input, seconds);
       const { state } = tutorial;
       const close = canSpray(state);
       updateHud(state, input, close);
       town.render(state, time / 1000, close, zoomed);
       if (!stationLabel.hidden) town.project(stationLabel, STATION.x, 6.9, STATION.z);
+      if (state.phase === 'refill') {
+        for (const [i, spot] of REFILL_SPOTS.entries()) town.project(refillMarkers[i], spot.x, 3, spot.z);
+      }
       if (!marker.hidden) {
         switch (state.phase) {
           case 'pickup':
