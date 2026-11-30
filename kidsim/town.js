@@ -319,7 +319,7 @@ export async function createTown(host, houses, fireImage) {
       camera.updateProjectionMatrix();
     }
     const panX = zoomed ? Math.max(0, BOARD_WIDTH / 2 - camera.right / zoom) : 0;
-    const panZ = zoomed ? Math.max(0, BOARD_DEPTH / 2 - camera.top / (zoom * groundProjection)) : 0;
+    const panZ = zoomed ? Math.max(0, BOARD_DEPTH / 2 + 3 - camera.top / (zoom * groundProjection)) : 0;
     camera.position.x = THREE.MathUtils.clamp(player.x, -panX, panX);
     camera.position.z = cameraDistanceZ + THREE.MathUtils.clamp(player.z, -panZ, panZ);
   }
