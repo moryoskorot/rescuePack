@@ -6,6 +6,7 @@ import {
   ARRIVAL_RADIUS, DIRECTIONS, FIRE_STRENGTH, HYDRANTS, KIT, LESSON_ARROW_X, REFILL_PRESSES, REFILL_RADIUS, REFILL_SPOTS,
   ROAD_WIDTH, ROAD_X, ROAD_Z, SPRAY_RADIUS, START, STATION,
 } from './simulation.js';
+import { createSpray } from './spray.js';
 
 const GROUND = 0.11;
 const BOARD_WIDTH = 109;
@@ -288,13 +289,7 @@ export async function createTown(host, houses, fireImage) {
   });
   const fireParts = [...flames, ...smoke];
 
-  const dropGeometry = new THREE.SphereGeometry(1, 7, 5);
-  const dropMaterials = [0x19bcec, 0x69dcff, 0xc7f6ff].map(color => new THREE.MeshBasicMaterial({ color }));
-  const drops = Array.from({ length: 34 }, (_, i) => {
-    const drop = new THREE.Mesh(dropGeometry, dropMaterials[i % dropMaterials.length]);
-    scene.add(drop);
-    return drop;
-  });
+  const updateSpray = createSpray(scene);
   const nozzle = new THREE.Vector3();
   const impact = new THREE.Vector3();
   const projectPoint = new THREE.Vector3();
@@ -376,7 +371,6 @@ export async function createTown(host, houses, fireImage) {
     }
 
     for (const part of fireParts) part.visible = fire;
-    for (const drop of drops) drop.visible = spraying;
     if (fire) {
       const bounds = houseBounds.get(fireHouse.id);
       const strength = fireStrength / FIRE_STRENGTH;
@@ -400,17 +394,9 @@ export async function createTown(host, houses, fireImage) {
       if (spraying) {
         firetruckNozzleWorld(truckModel, nozzle);
         impact.set(fireHouse.x, roofY, roofZ);
-        drops.forEach((drop, i) => {
-          const t = (time * 2.8 + i / drops.length) % 1;
-          const arch = Math.sin(t * Math.PI);
-          drop.position.lerpVectors(nozzle, impact, t);
-          drop.position.y += arch * 3.15;
-          drop.position.x += Math.sin(i * 1.8) * arch * 0.32;
-          drop.position.z += Math.cos(i * 1.3) * arch * 0.35;
-          drop.scale.setScalar(0.27 + (i % 4) * 0.052);
-        });
       }
     }
+    updateSpray(time, spraying ? nozzle : null, impact);
     renderer.render(scene, camera);
   }
 
