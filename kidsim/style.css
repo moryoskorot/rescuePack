@@ -271,6 +271,40 @@ kbd {
 .town { position: relative; min-height: 0; min-width: 0; }
 .town canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
+.celebration {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+  top: var(--rest-y);
+  width: clamp(5px, 0.85vw, 10px);
+  height: clamp(8px, 1.3vw, 15px);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #203d5226;
+  transform: rotate(24deg);
+}
+
+.confetti:nth-child(3n) { aspect-ratio: 1; height: auto; border-radius: 50%; }
+.confetti:nth-child(2n) { transform: rotate(-32deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .confetti {
+    top: -15px;
+    opacity: 0;
+    animation: confetti-fall ease-out both;
+  }
+
+  @keyframes confetti-fall {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    12%, 70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--drift), var(--fall)) rotate(var(--spin)); }
+  }
+}
+
 .marker {
   position: absolute;
   top: 0;

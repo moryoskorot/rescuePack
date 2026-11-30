@@ -8,6 +8,7 @@ import { createTown } from './town.js';
 
 const game = document.querySelector('.game');
 const host = document.querySelector('.town');
+const celebration = document.querySelector('.celebration');
 const instruction = document.querySelector('#instruction');
 const lessonIcon = document.querySelector('#lesson-icon');
 const fireProgress = document.querySelector('#fire-progress');
@@ -129,6 +130,25 @@ let shownPhase;
 let shownDirection;
 let shownSpray;
 const touchArrows = Object.fromEntries([...dpad.querySelectorAll('button')].map(button => [button.dataset.direction, button]));
+const confettiColors = ['#ffd34f', '#ff826c', '#eb69a8', '#8061df', '#1cb4d4', '#51b96d'];
+
+function showConfetti() {
+  const { clientWidth, clientHeight } = celebration;
+  const count = 42;
+  celebration.replaceChildren(...Array.from({ length: count }, (_, i) => {
+    const piece = document.createElement('span');
+    piece.className = 'confetti';
+    piece.style.left = `${5 + (i + Math.random()) * 90 / count}%`;
+    piece.style.backgroundColor = confettiColors[i % confettiColors.length];
+    piece.style.setProperty('--rest-y', `${12 + Math.random() * 72}%`);
+    piece.style.setProperty('--drift', `${(Math.random() - 0.5) * clientWidth * 0.22}px`);
+    piece.style.setProperty('--fall', `${(0.6 + Math.random() * 0.5) * clientHeight}px`);
+    piece.style.setProperty('--spin', `${(i % 2 ? 1 : -1) * (160 + Math.random() * 500)}deg`);
+    piece.style.animationDuration = `${850 + Math.random() * 310}ms`;
+    piece.style.animationDelay = `${Math.random() * 145}ms`;
+    return piece;
+  }));
+}
 
 let refillAnimations = [];
 function playRefillFeedback(filled) {
@@ -168,6 +188,8 @@ function updateHud(state, input, close) {
     shownPrompt = prompt;
   }
   if (shownPhase !== phase) {
+    if (phase === 'celebrate') showConfetti();
+    else if (shownPhase === 'celebrate') celebration.replaceChildren();
     marker.dataset.phase = phase;
     markerLabel.textContent = prompts[phase].marker ?? '';
     markerIcon.src = prompts[phase].image;
