@@ -737,7 +737,12 @@ const victoryBadge = document.querySelector('#victory-badge');
 const victoryImage = document.querySelector('#victory-image');
 const victoryContinue = document.querySelector('#victory-continue');
 const victoryFireReward = document.querySelector('#victory-fire-reward');
-const victoryFireUnlock = document.querySelector('#victory-fire-unlock');
+const rankUpScreen = document.querySelector('#rank-up-screen');
+const rankUpInsignia = document.querySelector('#rank-up-insignia');
+const rankUpTitle = document.querySelector('#rank-up-title');
+const rankUpNumber = document.querySelector('#rank-up-number');
+const rankUpUnlock = document.querySelector('#rank-up-unlock');
+const rankUpContinue = document.querySelector('#rank-up-continue');
 const missionPhones = document.querySelector('.mission-phones');
 const bluePhoneButton = document.querySelector('#blue-phone-button');
 const redPhoneButton = document.querySelector('#red-phone-button');
@@ -766,7 +771,7 @@ const fireDeck = createMissionDeck(
   [...RETIRED_FIRE_MISSIONS, ...RETIRED_DOUBLE_FIRE_MISSIONS],
 );
 let activeMission = null, activeDeck = null, missionProgress = null, selectedMission = null, selectedDeck = null, activeFireSiteIds = new Set(), panelOpen = false, mapOpen = false;
-let pendingVictoryMission = null;
+let pendingVictory = null;
 let offeredFireMission = null;
 let fireXpAtMissionStart = 0;
 const phoneRingDuration = 5_400;
@@ -1058,12 +1063,30 @@ function showMissionResult(mission, success) {
   missionContent.append(missionButton('Back to the city', closePanel, 'mission-secondary'));
   missionContent.querySelector('.dialogue-reply')?.focus();
 }
-victoryContinue.addEventListener('click', () => {
-  if (!pendingVictoryMission) return;
-  const mission = pendingVictoryMission;
-  pendingVictoryMission = null;
-  victoryScreen.classList.add('hidden');
+function continueToMissionResult() {
+  const { mission } = pendingVictory;
+  pendingVictory = null;
   showMissionResult(mission, true);
+}
+victoryContinue.addEventListener('click', () => {
+  if (victoryScreen.classList.contains('hidden')) return;
+  victoryScreen.classList.add('hidden');
+  const { promotion } = pendingVictory;
+  if (!promotion) {
+    continueToMissionResult();
+    return;
+  }
+  rankUpInsignia.src = `${import.meta.env.BASE_URL}assets/ranks/${promotion.rank.insignia}`;
+  rankUpTitle.textContent = promotion.rank.name;
+  rankUpNumber.textContent = `Rank ${promotion.rank.number}`;
+  rankUpUnlock.textContent = promotion.unlock;
+  rankUpScreen.classList.remove('hidden');
+  rankUpContinue.focus();
+});
+rankUpContinue.addEventListener('click', () => {
+  if (rankUpScreen.classList.contains('hidden')) return;
+  rankUpScreen.classList.add('hidden');
+  continueToMissionResult();
 });
 function finishMission(success, silent = false) {
   const mission = activeMission;
@@ -1095,13 +1118,11 @@ function finishMission(success, silent = false) {
       ? [...fireUnlockMessages].filter(([number]) => number > previousRank.number && number <= rank.number)
         .map(([, message]) => message).join(' ')
       : '';
-    victoryFireReward.textContent = promoted ? `Promoted! Rank ${rank.number} · ${rank.name} · +${earnedXp} XP`
-      : isFire && earnedXp > 0 ? `+${earnedXp} Fire XP` : '';
-    victoryFireUnlock.textContent = unlock;
+    victoryFireReward.textContent = isFire && earnedXp > 0 ? `+${earnedXp} Fire XP` : '';
     victoryScreen.classList.toggle('victory-screen--fire-reward', Boolean(victoryFireReward.textContent));
     victoryImage.src = `${import.meta.env.BASE_URL}assets/victory/${card}`;
     victoryImage.alt = `Good job, ${playingCharacterId}!`;
-    pendingVictoryMission = mission;
+    pendingVictory = { mission, promotion: promoted ? { rank, unlock } : null };
     victoryScreen.classList.remove('hidden');
     victoryBadge.classList.remove('victory-badge--reveal');
     void victoryBadge.offsetWidth;
@@ -1135,7 +1156,17 @@ mapButton.addEventListener('click', () => mapOpen ? closeMap() : openMap());
 mapClose.addEventListener('click', closeMap);
 window.addEventListener('keydown',e=>{
   if (settings.open || !playing) return;
-  if (!victoryScreen.classList.contains('hidden')) { if (e.code === 'Escape') victoryContinue.click(); return; }
+  if (e.code === 'Escape' && e.repeat) return;
+  const celebrationContinue = !rankUpScreen.classList.contains('hidden') ? rankUpContinue
+    : !victoryScreen.classList.contains('hidden') ? victoryContinue : null;
+  if (celebrationContinue) {
+    if (e.code === 'Escape') celebrationContinue.click();
+    if (e.code === 'Tab') {
+      e.preventDefault();
+      celebrationContinue.focus();
+    }
+    return;
+  }
   if (e.code === 'KeyM' && playing && !panelOpen) {
     e.preventDefault();
     if (!e.repeat) (mapOpen ? closeMap : openMap)();

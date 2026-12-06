@@ -202,12 +202,35 @@
 .victory-screen--fire-reward .victory-fire-summary{display:grid;gap:4px}
 .victory-screen--fire-reward .victory-badge{width:min(560px,88vw,calc(100dvh - 216px))}
 .victory-fire-summary strong{color:#ffdc69;font-size:clamp(16px,4vw,22px)}
-.victory-fire-summary span:empty{display:none}
 .victory-continue{min-width:190px;padding:12px 26px;border:3px solid #fff8d9;border-radius:16px;background:linear-gradient(#ffe789,#ffc74a);box-shadow:0 5px 0 #a75b29;color:#173e73;font:700 20px Fredoka,Arial,sans-serif;transition:transform .12s,box-shadow .12s}
 .victory-continue:hover{transform:translateY(-2px);box-shadow:0 7px 0 #a75b29}
 .victory-continue:active{transform:translateY(4px);box-shadow:0 1px 0 #a75b29}
 .victory-continue:focus-visible{outline:4px solid #fff;outline-offset:5px}
 @media (prefers-reduced-motion:reduce){.victory-badge,.victory-badge--reveal{opacity:1;transform:none;animation:none}.victory-badge--reveal img,.victory-badge--reveal .victory-shockwave,.victory-badge--reveal .victory-flash,.victory-badge--reveal .victory-gleam:after{animation:none}}
+.rank-up-screen {
+  z-index: 13;
+  justify-content: safe center;
+  gap: clamp(10px, 2.5dvh, 22px);
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 38%, #24538af7, #092550ed 72%);
+  text-align: center;
+}
+.rank-up-badge { width: clamp(56px, 31dvh, 216px); }
+.rank-up-badge img { aspect-ratio: 1; max-height: none; }
+.rank-up-copy { display: grid; gap: 6px; max-width: 48rem; }
+.rank-up-copy p, .rank-up-copy h2 { margin: 0; }
+#rank-up-congratulations { color: #fff8df; font-size: clamp(18px, 4vw, 27px); font-weight: 600; }
+#rank-up-title {
+  color: #ffdc69;
+  font-size: clamp(32px, min(11vw, 12dvh), 88px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 4px 0 #542e21, 0 8px 18px #0417399c;
+  text-wrap: balance;
+}
+#rank-up-number { font-size: clamp(15px, 3.5vw, 20px); }
+#rank-up-unlock { max-width: 34rem; justify-self: center; color: #fff8df; font: 800 15px Nunito, Arial, sans-serif; }
+#rank-up-unlock:empty { display: none; }
 @media(max-width:480px){
   .mission-panel{padding:10px}
   .dialogue-portraits{height:clamp(164px,26vh,215px)}
