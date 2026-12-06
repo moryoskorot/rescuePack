@@ -743,7 +743,6 @@ const rankUpTitle = document.querySelector('#rank-up-title');
 const rankUpNumber = document.querySelector('#rank-up-number');
 const rankUpUnlock = document.querySelector('#rank-up-unlock');
 const rankUpContinue = document.querySelector('#rank-up-continue');
-const missionPhones = document.querySelector('.mission-phones');
 const bluePhoneButton = document.querySelector('#blue-phone-button');
 const redPhoneButton = document.querySelector('#red-phone-button');
 const phoneButtons = [bluePhoneButton, redPhoneButton];
@@ -775,13 +774,18 @@ let pendingVictory = null;
 let offeredFireMission = null;
 let fireXpAtMissionStart = 0;
 const phoneRingDuration = 5_400;
+const firstPhoneRingDelay = 5_000;
+let waitingForFirstCall = true;
+let lastRingingButton = redPhoneButton;
+let ringingRadio = null;
 let nextPhoneRingAt = 0;
 let phoneRingEndsAt = 0;
 
 function stopPhoneRing() {
-  if (!phoneRingEndsAt) return;
+  if (!ringingRadio) return;
   missionSound.stopPhoneRing();
-  missionPhones.classList.remove('is-ringing');
+  ringingRadio.classList.remove('is-ringing');
+  ringingRadio = null;
   phoneRingEndsAt = 0;
 }
 
@@ -797,21 +801,28 @@ function updatePhoneReminder(now) {
     return;
   }
   if (phoneRingEndsAt && now >= phoneRingEndsAt) stopPhoneRing();
-  if (nextPhoneRingAt && now < nextPhoneRingAt) return;
-  if (nextPhoneRingAt) {
-    missionPhones.classList.add('is-ringing');
-    missionSound.playPhoneRing();
-    phoneRingEndsAt = now + phoneRingDuration;
+  if (!nextPhoneRingAt) {
+    nextPhoneRingAt = now + (waitingForFirstCall ? firstPhoneRingDelay : 30_000 + Math.random() * 30_000);
+    return;
   }
+  if (now < nextPhoneRingAt) return;
+
+  const ringBlue = !helpDeck.isComplete && (fireDeck.isComplete || lastRingingButton === redPhoneButton);
+  lastRingingButton = ringBlue ? bluePhoneButton : redPhoneButton;
+  ringingRadio = lastRingingButton.parentElement;
+  ringingRadio.classList.add('is-ringing');
+  missionSound.playPhoneRing();
+  phoneRingEndsAt = now + phoneRingDuration;
+  waitingForFirstCall = false;
   nextPhoneRingAt = now + 30_000 + Math.random() * 30_000;
 }
 
 const fireUnlockMessages = new Map([
-  [4, 'The red phone now has one- and two-fire calls.'],
-  [5, 'Beaver has an assignment on the red phone.'],
-  [6, 'Crow has two reports for you on the red phone.'],
-  [7, 'Chief Panda has an assignment on the red phone.'],
-  [8, 'The red phone now has three-fire neighborhood calls.'],
+  [4, 'The red radio now has one- and two-fire calls.'],
+  [5, 'Beaver has an assignment on the red radio.'],
+  [6, 'Crow has two reports for you on the red radio.'],
+  [7, 'Chief Panda has an assignment on the red radio.'],
+  [8, 'The red radio now has three-fire neighborhood calls.'],
   [9, 'The citywide fire call is now available.'],
 ]);
 function updateMissionHud() {
@@ -911,6 +922,7 @@ function openPanel(deck = null) {
   if (!playing) return;
   resetPhoneReminder();
   if (!activeMission && deck) {
+    waitingForFirstCall = false;
     selectedDeck = deck;
     selectedMission = deck.next();
     if (selectedMission?.type === 'fire') {
@@ -982,10 +994,10 @@ function renderMissionPanel() {
     message.textContent = `You earned all ${helpDeck.total + fireDeck.total} stars. The whole city is smiling!`;
     missionContent.append(message, missionButton('Back to the city', closePanel));
   } else {
-    heading.textContent = selectedDeck?.isComplete ? 'Every call on this phone is complete! ★' : 'New mission';
+    heading.textContent = selectedDeck?.isComplete ? 'Every call on this radio is complete! ★' : 'New mission';
     const message = document.createElement('p'); message.className = 'mission-objective';
-    message.textContent = selectedDeck?.isComplete ? 'You can check the other phone for more missions.'
-      : 'Tap the phone to receive your next call.';
+    message.textContent = selectedDeck?.isComplete ? 'You can check the other radio for more missions.'
+      : 'Tap a radio to receive your next call.';
     missionContent.append(message, missionButton('Back to the city', closePanel));
   }
 }
@@ -1004,8 +1016,8 @@ function refreshMissionMarkers() {
 function updateMissionStatus() {
   if (!activeMission) {
     missionStatus.textContent = helpDeck.isComplete && fireDeck.isComplete ? `★ All ${helpDeck.total + fireDeck.total} missions complete!`
-      : helpDeck.current || fireDeck.current ? '☎ Your mission call is waiting on its phone'
-        : '☎ Blue phone: collect/fix/deliver · Red phone: fire calls';
+      : helpDeck.current || fireDeck.current ? 'Your mission call is waiting on the radio'
+        : 'Blue radio: collect/fix/deliver · Red radio: fire calls';
     return;
   }
   if (activeMission.type === 'collect') missionStatus.textContent = missionProgress.stage === 'returning'
@@ -1057,7 +1069,7 @@ function showMissionResult(mission, success) {
     const retiredStars = fireDeck.retiredCompletedCount;
     const previousStars = retiredStars ? ` · ${retiredStars} stars from earlier calls` : '';
     message.textContent = success ? `★ ${completed}/${helpDeck.total + fireDeck.total} missions complete${previousStars}`
-      : 'Pick up the same phone when you’re ready to restart this call.';
+      : 'Use the same radio when you’re ready to restart this call.';
     missionContent.append(message, missionButton('Back to the city', closePanel));
   });
   missionContent.append(missionButton('Back to the city', closePanel, 'mission-secondary'));
@@ -1201,9 +1213,20 @@ canvas.addEventListener('pointermove',e=>{if(e.pointerId!==cameraPointer)return;
 for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(e.pointerId===cameraPointer)releaseCamera();});
 canvas.addEventListener('wheel',e=>{if(!playing)return;e.preventDefault();zoom=THREE.MathUtils.clamp(zoom+e.deltaY*.018,14,55);},{passive:false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-document.querySelector('#start-button').addEventListener('click',()=>{missionSound.unlock();themeMusic.play();helpDeck.startSession();fireDeck.startSession();resetInput();startFires();playing=true;updateMissionStatus();vehicleSound.start();document.querySelector('#menu').classList.add('hidden');document.querySelector('#hud').classList.remove('hidden');canvas.style.cursor='grab';});
+document.querySelector('#start-button').addEventListener('click', () => {
+  missionSound.unlock(); themeMusic.play();
+  helpDeck.startSession(); fireDeck.startSession();
+  resetInput(); startFires();
+  waitingForFirstCall = true;
+  playing = true;
+  updateMissionStatus(); vehicleSound.start();
+  document.querySelector('#menu').classList.add('hidden');
+  document.querySelector('#hud').classList.remove('hidden');
+  canvas.style.cursor = 'grab';
+});
 document.querySelector('#confirm-return-to-menu').addEventListener('click', () => {
   playing = false;
+  resetPhoneReminder();
   returnToMenuDialog.close();
   settings.close();
   themeMusic.pause();
