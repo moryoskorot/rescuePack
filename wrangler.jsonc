@@ -1,0 +1,15 @@
+{
+  "name": "rescuepack",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "rescuepack.nothing-casual.party", "custom_domain": true }
+  ],
+  "build": {
+    "command": "pnpm build --base /"
+  },
+  "assets": {
+    "directory": "./dist"
+  }
+}

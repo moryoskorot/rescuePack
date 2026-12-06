@@ -23,7 +23,7 @@ import { createFirefightingEffect } from './firefighting-effect.js';
 import { firetruckNozzleWorld } from './firetruck-nozzle.js';
 import { createHoseProjectiles } from './hose-projectiles.js';
 import { worldWindowTargets } from './window-targets.js';
-import { loadWaterTuning } from './water-tuning-config.js';
+import { WATER_TUNING_DEFAULTS as waterTuning } from './water-tuning-config.js';
 import { edgeMarkerLayout } from './fire-markers.js';
 import { interpolateVehiclePose } from './render-pose.js';
 import { createGroundMarkers } from './ground-markers.js';
@@ -53,7 +53,6 @@ const fireTargets = new Map();
 let groundMarkers, missionMarkers;
 const fireEffect = createBuildingFireEffect(THREE, scene, fireState);
 const hoseEffect = createFirefightingEffect(THREE, scene);
-const waterTuning = loadWaterTuning();
 const hoseImpacts = [];
 const hose = createHoseProjectiles(THREE,(id,windowId,point,reduction)=>{
   if(fireState.onFire.has(id)){

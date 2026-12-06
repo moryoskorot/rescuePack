@@ -1,6 +1,6 @@
 import { WATER_SPRAY_TEXTURE } from './water-spray-texture.js';
 
-const HOSE_GAIN = .65;
+const HOSE_GAIN = .39;
 const VEHICLE_GAIN = .58;
 
 // Two recorded engine loops are blended as the truck accelerates. Playback
