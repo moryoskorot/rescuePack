@@ -776,7 +776,6 @@ let fireXpAtMissionStart = 0;
 const phoneRingDuration = 5_400;
 const firstPhoneRingDelay = 5_000;
 let waitingForFirstCall = true;
-let lastRingingButton = redPhoneButton;
 let ringingRadio = null;
 let nextPhoneRingAt = 0;
 let phoneRingEndsAt = 0;
@@ -807,9 +806,9 @@ function updatePhoneReminder(now) {
   }
   if (now < nextPhoneRingAt) return;
 
-  const ringBlue = !helpDeck.isComplete && (fireDeck.isComplete || lastRingingButton === redPhoneButton);
-  lastRingingButton = ringBlue ? bluePhoneButton : redPhoneButton;
-  ringingRadio = lastRingingButton.parentElement;
+  const ringBlue = !helpDeck.isComplete && (fireDeck.isComplete || Math.random() >= 0.75);
+  const ringingButton = ringBlue ? bluePhoneButton : redPhoneButton;
+  ringingRadio = ringingButton.parentElement;
   ringingRadio.classList.add('is-ringing');
   missionSound.playPhoneRing();
   phoneRingEndsAt = now + phoneRingDuration;
