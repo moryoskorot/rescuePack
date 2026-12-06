@@ -16,3 +16,8 @@ Included as audio/mission-complete-fanfare-alternate.mp3.
 Source #2 (currently used): "Fanfare" by ricniclas (Freesound),
 https://pixabay.com/sound-effects/film-special-effects-fanfare-46385/
 Included as audio/mission-complete-fanfare.mp3.
+
+Mission phone ringtone: "Cellphone ringing" by jourblue (Freesound), CC0 1.0.
+Original: https://freesound.org/people/jourblue/sounds/344365/
+Also available at https://pixabay.com/sound-effects/technology-cellphone-ringing-6475/
+Included as audio/cellphone-ringing.mp3.

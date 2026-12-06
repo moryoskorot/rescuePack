@@ -738,6 +738,7 @@ const victoryImage = document.querySelector('#victory-image');
 const victoryContinue = document.querySelector('#victory-continue');
 const victoryFireReward = document.querySelector('#victory-fire-reward');
 const victoryFireUnlock = document.querySelector('#victory-fire-unlock');
+const missionPhones = document.querySelector('.mission-phones');
 const bluePhoneButton = document.querySelector('#blue-phone-button');
 const redPhoneButton = document.querySelector('#red-phone-button');
 const phoneButtons = [bluePhoneButton, redPhoneButton];
@@ -768,6 +769,38 @@ let activeMission = null, activeDeck = null, missionProgress = null, selectedMis
 let pendingVictoryMission = null;
 let offeredFireMission = null;
 let fireXpAtMissionStart = 0;
+const phoneRingDuration = 5_400;
+let nextPhoneRingAt = 0;
+let phoneRingEndsAt = 0;
+
+function stopPhoneRing() {
+  if (!phoneRingEndsAt) return;
+  missionSound.stopPhoneRing();
+  missionPhones.classList.remove('is-ringing');
+  phoneRingEndsAt = 0;
+}
+
+function resetPhoneReminder() {
+  stopPhoneRing();
+  nextPhoneRingAt = 0;
+}
+
+function updatePhoneReminder(now) {
+  if (!playing || activeMission || panelOpen || mapOpen || settings.open || document.hidden
+      || (helpDeck.isComplete && fireDeck.isComplete)) {
+    resetPhoneReminder();
+    return;
+  }
+  if (phoneRingEndsAt && now >= phoneRingEndsAt) stopPhoneRing();
+  if (nextPhoneRingAt && now < nextPhoneRingAt) return;
+  if (nextPhoneRingAt) {
+    missionPhones.classList.add('is-ringing');
+    missionSound.playPhoneRing();
+    phoneRingEndsAt = now + phoneRingDuration;
+  }
+  nextPhoneRingAt = now + 30_000 + Math.random() * 30_000;
+}
+
 const fireUnlockMessages = new Map([
   [4, 'The red phone now has one- and two-fire calls.'],
   [5, 'Beaver has an assignment on the red phone.'],
@@ -871,6 +904,7 @@ function appendDialogueSequence(mission, phase, onDone, onSkip = null) {
 }
 function openPanel(deck = null) {
   if (!playing) return;
+  resetPhoneReminder();
   if (!activeMission && deck) {
     selectedDeck = deck;
     selectedMission = deck.next();
@@ -1123,6 +1157,7 @@ window.addEventListener('focus', resumeVehicleSound);
 settings.addEventListener('close', resumeVehicleSound);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
+    resetPhoneReminder();
     resetInput();
     themeMusic.pause();
   } else if (playing) {
@@ -1368,6 +1403,7 @@ function animate(now){
   drive(dt);updateCamera(dt);
   if(simulationRunning){fireState.update(elapsedSeconds);fireEffect.update(dt,camera);}
   if(simulationRunning){advanceMission(dt);updateLabels();updateFireMarkers();updateMissionWaypoint();}
+  updatePhoneReminder(now);
   if(simulationRunning){
     firetruck.updateWorldMatrix(true,false);
     firetruckNozzleWorld(firetruck.userData.model,hoseNozzle);

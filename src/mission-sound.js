@@ -1,16 +1,18 @@
-// Short mission cues made with Web Audio, so they are available offline.
 export function chargeCueShape(progress) {
   const amount = Math.min(1, Math.max(0, progress));
   return { pitch: 350 + amount * 480, interval: .43 - amount * .23 };
 }
 
-const missionCompleteFanfareUrl = `${import.meta.env?.BASE_URL ?? '/'}assets/audio/mission-complete-fanfare.mp3`;
+const audioBaseUrl = `${import.meta.env?.BASE_URL ?? '/'}assets/audio/`;
+const missionCompleteFanfareUrl = `${audioBaseUrl}mission-complete-fanfare.mp3`;
+const phoneRingUrl = `${audioBaseUrl}cellphone-ringing.mp3`;
 
 export function createMissionSound(
   AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext,
   AudioClass = globalThis.Audio,
 ) {
   let context, master, fanfareGain;
+  let phoneRingLoad, phoneRingBuffer, phoneRingGain, phoneRingSource;
   let volume = 1;
   let charging = false;
   let nextBoopAt = 0;
@@ -49,7 +51,38 @@ export function createMissionSound(
       if (master) master.gain.value = volume;
       if (missionCompleteFanfare && !fanfareGain) missionCompleteFanfare.volume = .75 * volume;
     },
-    unlock() { ready(); },
+    unlock() {
+      if (!ready() || phoneRingLoad) return;
+      phoneRingLoad = fetch(phoneRingUrl)
+        .then(response => {
+          if (!response.ok) throw new Error(`Could not load the ringtone (${response.status})`);
+          return response.arrayBuffer();
+        })
+        .then(bytes => context.decodeAudioData(bytes))
+        .then(buffer => { phoneRingBuffer = buffer; })
+        .catch(() => { phoneRingLoad = null; });
+    },
+    playPhoneRing() {
+      if (!phoneRingBuffer || phoneRingSource || !ready()) return;
+      if (!phoneRingGain) {
+        phoneRingGain = context.createGain();
+        phoneRingGain.gain.value = .5;
+        phoneRingGain.connect(master);
+      }
+      const source = context.createBufferSource();
+      source.buffer = phoneRingBuffer;
+      source.connect(phoneRingGain);
+      source.onended = () => {
+        source.disconnect();
+        if (phoneRingSource === source) phoneRingSource = null;
+      };
+      phoneRingSource = source;
+      source.start();
+    },
+    stopPhoneRing() {
+      phoneRingSource?.stop();
+      phoneRingSource = null;
+    },
     playCall() {
       if (!ready()) return;
       const time = context.currentTime + .01;
